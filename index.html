@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Starknet Ecosystem — Identity lab · DA quantum</title>
+<style>
+@font-face { font-family: "Poppins"; font-weight: 700; src: url(assets/Poppins-Bold.ttf); }
+@font-face { font-family: "Poppins"; font-weight: 500; src: url(assets/Poppins-Medium.ttf); }
+@font-face { font-family: "GeistPixel"; src: url(assets/GeistPixel-Square.woff2); }
+
+:root {
+  --void: #0B0B0E; --ink: #141418; --line: #26262C; --line2: #3A3A42;
+  --gray: #96969E; --dim: #5A5A62; --white: #FFFFFF;
+  --orange: #F05A28; --violet: #8C52E0; --cream: #FAC882;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--void); color: var(--white); }
+body { font-family: "Poppins", system-ui, sans-serif; font-weight: 500; -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 32px; }
+
+/* Shared motifs */
+.pill { display: inline-flex; align-items: center; gap: 10px; height: 34px; padding: 0 16px;
+  border: 1px solid var(--line2); border-radius: 999px; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; }
+.pill .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--orange); }
+.pill.ghost { color: var(--gray); }
+.kicker { font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: var(--gray); display: flex; align-items: center; gap: 10px; }
+.kicker::before { content: ""; width: 8px; height: 8px; background: var(--orange); }
+.pixel { font-family: "GeistPixel", monospace; }
+.o { color: var(--orange); }
+.hair { height: 1px; background: var(--line); border: 0; }
+.spaced { letter-spacing: .3em; text-transform: uppercase; font-size: 12px; color: var(--dim); }
+
+/* Top bar */
+.top { position: sticky; top: 0; z-index: 20; background: rgba(11,11,14,.85); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+.top nav { display: flex; gap: 22px; font-size: 13px; color: var(--gray); }
+.top nav a { text-decoration: none; } .top nav a:hover { color: var(--white); }
+
+/* Hero */
+.hero { position: relative; min-height: 640px; overflow: hidden; border-bottom: 1px solid var(--line); }
+.hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero .wrap { position: relative; padding-top: 150px; padding-bottom: 80px; }
+.hero h1 { font-size: clamp(48px, 7vw, 96px); line-height: .98; letter-spacing: -.035em; margin: 28px 0 24px; font-weight: 700; }
+.hero p.lead { font-size: 20px; color: var(--gray); max-width: 640px; line-height: 1.5; }
+.principles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); margin-top: 64px; border: 1px solid var(--line); max-width: 920px; }
+.principles div { background: rgba(11,11,14,.9); padding: 22px; }
+.principles b { display: block; font-size: 15px; margin-bottom: 6px; }
+.principles span { font-size: 13px; color: var(--gray); line-height: 1.5; }
+
+/* Sections */
+section { padding: 110px 0; border-bottom: 1px solid var(--line); }
+.sec-head { display: flex; align-items: baseline; gap: 22px; margin-bottom: 14px; }
+.sec-head .num { font-family: "GeistPixel"; color: var(--orange); font-size: 22px; }
+.sec-head h2 { font-size: 44px; letter-spacing: -.03em; font-weight: 700; }
+.sec-intro { color: var(--gray); font-size: 16px; max-width: 720px; line-height: 1.6; margin-bottom: 48px; }
+
+/* Logos */
+.logos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.logo-card { border: 1px solid var(--line); background: var(--ink); padding: 28px; display: flex; flex-direction: column; gap: 22px; position: relative; }
+.logo-card.reco { border-color: var(--orange); }
+.logo-card .tag { position: absolute; top: 20px; right: 20px; }
+.logo-card .stage { display: flex; align-items: center; gap: 28px; }
+.logo-card .big svg { width: 190px; height: 190px; display: block; }
+.logo-card .sizes { display: flex; flex-direction: column; gap: 14px; }
+.logo-card .sizes .row { display: flex; align-items: center; gap: 14px; }
+.logo-card .sizes .light { background: #F4F4F5; padding: 8px 10px; display: flex; gap: 12px; align-items: center; border-radius: 4px; }
+.logo-card .sizes small { font-size: 10px; color: var(--dim); letter-spacing: .12em; width: 46px; }
+.logo-card h3 { font-size: 22px; letter-spacing: -.02em; }
+.logo-card p { font-size: 14px; color: var(--gray); line-height: 1.55; }
+.logo-card .meta { display: flex; justify-content: space-between; align-items: center; }
+.btn { font: inherit; font-size: 13px; color: var(--white); background: transparent; border: 1px solid var(--line2); padding: 10px 16px; cursor: pointer; }
+.btn:hover { border-color: var(--white); }
+.btn.on { background: var(--white); color: #000; border-color: var(--white); }
+
+/* Variants + feed */
+.logos.variants { grid-template-columns: repeat(3, 1fr); }
+.logos.variants .stage { flex-direction: column; align-items: flex-start; }
+.feed { background: #000; border: 1px solid #2F3336; margin-top: 4px; }
+.frow { display: flex; gap: 10px; padding: 10px 12px; border-bottom: 1px solid #2F3336; }
+.frow:last-child { border-bottom: 0; }
+.fav-av { width: 40px; height: 40px; border-radius: 50%; overflow: hidden; flex: none; }
+.fav-av svg { width: 40px; height: 40px; display: block; }
+.fav-av.neutral { background: #0A0A0A; border: 1px solid #333639; }
+.flines { flex: 1; display: flex; flex-direction: column; gap: 6px; font-family: -apple-system, system-ui, sans-serif; font-size: 13px; color: #E7E9EA; }
+.flines i { display: block; height: 7px; border-radius: 4px; background: #2F3336; }
+
+/* Wordmarks */
+.lockups { display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; }
+.lockup { border: 1px solid var(--line); padding: 44px; display: flex; align-items: center; gap: 22px; min-height: 200px; }
+.lockup.light { background: #F4F4F5; color: #0B0B0E; }
+.lockup .word { font-size: 40px; font-weight: 700; letter-spacing: -.03em; line-height: 1; }
+.lockup .stack { font-size: 30px; font-weight: 700; letter-spacing: -.03em; line-height: 1.02; }
+.lockup svg { flex: none; }
+
+/* Colors */
+.swatches { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+.sw { border: 1px solid var(--line); }
+.sw .chip { height: 130px; }
+.sw .info { padding: 14px; font-size: 12px; line-height: 1.6; }
+.sw .info b { display: block; font-size: 14px; }
+.sw .info span { color: var(--gray); }
+.ramp { margin-top: 24px; display: flex; height: 64px; border: 1px solid var(--line); }
+.ramp div { flex: 1; }
+.ramp-labels { display: flex; justify-content: space-between; margin-top: 10px; font-size: 12px; color: var(--gray); }
+.note { margin-top: 28px; border-left: 2px solid var(--orange); padding: 14px 18px; background: var(--ink); font-size: 14px; color: var(--gray); line-height: 1.6; }
+.note b { color: var(--white); }
+
+/* Type */
+.type { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+.spec { border: 1px solid var(--line); padding: 30px; }
+.spec .sample { font-size: 64px; line-height: 1; margin: 18px 0 22px; letter-spacing: -.03em; }
+.spec .role { font-size: 13px; color: var(--gray); line-height: 1.6; }
+
+/* Motifs */
+.motifs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.motif { border: 1px solid var(--line); background: var(--ink); padding: 28px; display: flex; flex-direction: column; gap: 18px; }
+.motif h4 { font-size: 13px; letter-spacing: .18em; text-transform: uppercase; color: var(--gray); font-weight: 500; }
+.motif canvas { width: 100%; height: 240px; display: block; border: 1px solid var(--line); }
+.decrypt-demo { font-size: 56px; font-weight: 700; letter-spacing: -.03em; min-height: 70px; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.stat { border: 1px solid var(--line2); padding: 18px; background: var(--void); }
+.stat .n { font-family: "GeistPixel"; font-size: 34px; color: var(--white); }
+.stat .l { font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: var(--gray); margin-top: 8px; }
+.footer-demo { display: flex; justify-content: space-between; padding-top: 16px; border-top: 1px solid var(--line2); font-size: 12px; }
+
+/* X profile mock */
+.xgrid { display: grid; grid-template-columns: 600px 1fr; gap: 40px; align-items: start; }
+.xmock { background: #000; border: 1px solid #2F3336; font-family: -apple-system, "Segoe UI", system-ui, sans-serif; color: #E7E9EA; }
+.xmock .hdr { aspect-ratio: 3/1; background: url(assets/header-v4-l1.png) center/cover; }
+.xmock .av { width: 134px; height: 134px; border-radius: 50%; border: 4px solid #000; margin: -67px 0 0 16px; background: #000; overflow: hidden; position: relative; }
+.xmock .av svg, .xmock .av img { width: 100%; height: 100%; display: block; }
+.xmock .body { padding: 12px 16px 0; }
+.xmock .name { font-size: 20px; font-weight: 800; display: flex; align-items: center; gap: 6px; }
+.xmock .handle, .xmock .muted { color: #71767B; font-size: 15px; }
+.xmock .bio { font-size: 15px; line-height: 1.45; margin: 12px 0; white-space: pre-line; }
+.xmock .meta { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 15px; color: #71767B; }
+.xmock .meta a { color: #1D9BF0; text-decoration: none; }
+.xmock .ff { margin: 12px 0; font-size: 15px; } .xmock .ff b { color: #E7E9EA; }
+.xmock .tabs { display: flex; border-bottom: 1px solid #2F3336; font-size: 15px; color: #71767B; }
+.xmock .tabs div { flex: 1; text-align: center; padding: 16px 0; position: relative; }
+.xmock .tabs div.on { color: #E7E9EA; font-weight: 700; }
+.xmock .tabs div.on::after { content: ""; position: absolute; bottom: 0; left: 30%; right: 30%; height: 4px; border-radius: 2px; background: #1D9BF0; }
+.xmock .post { display: flex; gap: 12px; padding: 12px 16px; }
+.xmock .post .pav { width: 40px; height: 40px; border-radius: 50%; overflow: hidden; flex: none; }
+.xmock .post .pav svg, .xmock .post .pav img { width: 100%; height: 100%; display: block; }
+.xmock .post .txt { font-size: 15px; line-height: 1.45; margin: 2px 0 12px; }
+.xmock .post img.media { width: 100%; border-radius: 16px; border: 1px solid #2F3336; display: block; }
+.xmock .pinned { font-size: 13px; color: #71767B; padding: 12px 16px 0 68px; font-weight: 700; }
+.xside h3 { font-size: 22px; margin-bottom: 18px; letter-spacing: -.02em; }
+.xside .opt { border: 1px solid var(--line); padding: 16px 18px; margin-bottom: 10px; cursor: pointer; font-size: 14px; line-height: 1.5; color: var(--gray); }
+.xside .opt.on { border-color: var(--orange); color: var(--white); }
+.xside .opt b { color: var(--white); display: block; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 4px; }
+.xside .group { margin-bottom: 34px; }
+.xside .switch { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* Applications */
+.apps { display: grid; grid-template-columns: 1fr; gap: 20px; }
+.site { border: 1px solid var(--line); background: #000; position: relative; overflow: hidden; }
+.site .bar { height: 34px; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 12px; color: #E4E4E7; background: #18181B; border-bottom: 1px solid rgba(240,90,40,.35); position: relative; z-index: 2; }
+.site .bar .new { font-family: "GeistPixel"; color: var(--orange); font-size: 10px; letter-spacing: .15em; display: flex; align-items: center; gap: 6px; }
+.site .bar .new::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--orange); }
+.site .nav { display: flex; align-items: center; justify-content: space-between; padding: 16px 40px; position: relative; z-index: 2; font-size: 13px; color: var(--gray); }
+.site .nav .brand { display: flex; align-items: center; gap: 10px; color: #fff; font-weight: 700; letter-spacing: -.01em; }
+.site .nav .links { display: flex; gap: 26px; }
+.site canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.site .content { position: relative; z-index: 2; padding: 70px 40px 90px; }
+.site h1 { font-size: 84px; line-height: .95; letter-spacing: -.04em; margin: 26px 0 20px; }
+.site h1 .px { font-family: "GeistPixel"; font-weight: 400; color: var(--orange); letter-spacing: 0; }
+.site p { color: var(--gray); font-size: 18px; max-width: 520px; line-height: 1.55; }
+.site .ctas { display: flex; gap: 12px; margin-top: 30px; }
+.site .ctas span { padding: 16px 26px; font-size: 13px; border: 1px solid #fff; }
+.site .ctas span:first-child { background: #fff; color: #000; }
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.card-x { border: 1px solid #2F3336; border-radius: 16px; overflow: hidden; background: #000; font-family: -apple-system, system-ui, sans-serif; }
+.card-x canvas { width: 100%; display: block; aspect-ratio: 1200/630; }
+.card-x .u { padding: 10px 14px; color: #71767B; font-size: 13px; }
+.tabs-mock { border: 1px solid var(--line); background: #1F1F23; padding: 14px 14px 0; }
+.tabs-mock .tab { display: inline-flex; align-items: center; gap: 10px; background: #2B2B30; padding: 10px 16px; border-radius: 10px 10px 0 0; font-family: -apple-system, system-ui, sans-serif; font-size: 13px; color: #E4E4E7; min-width: 300px; }
+.tabs-mock .tab svg { width: 16px; height: 16px; }
+.tabs-mock .page { background: #2B2B30; height: 150px; display: flex; align-items: center; justify-content: center; gap: 30px; }
+.tabs-mock .page svg { image-rendering: pixelated; }
+
+/* Reco */
+.reco-box { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+.reco-box ol { padding-left: 20px; color: var(--gray); line-height: 1.8; font-size: 15px; }
+.reco-box ol b { color: var(--white); }
+footer.end { padding: 40px 0 60px; }
+footer.end .wrap { display: flex; justify-content: space-between; }
+
+@media (max-width: 1000px) {
+  .logos, .logos.variants, .lockups, .type, .motifs, .xgrid, .duo, .reco-box { grid-template-columns: 1fr; }
+  .swatches { grid-template-columns: repeat(3, 1fr); }
+  .xmock { max-width: 600px; }
+  .site h1 { font-size: 52px; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+
+<div class="top"><div class="wrap">
+  <span class="pill"><span class="dot"></span>Starknet Ecosystem</span>
+  <nav>
+    <a href="#logo">Logo</a><a href="#wordmark">Wordmark</a><a href="#couleurs">Couleurs</a>
+    <a href="#typo">Typo</a><a href="#motifs">Motifs</a><a href="#x">Profil X</a><a href="#apps">Applications</a>
+  </nav>
+  <span class="pill ghost">Identity lab · v0.1</span>
+</div></div>
+
+<header class="hero">
+  <canvas id="heroGlow"></canvas>
+  <div class="wrap">
+    <div class="kicker">DA quantum · décembre 2026</div>
+    <h1><span data-decrypt="Same us.">Same us.</span><br><span class="o" data-decrypt="Higher ground.">Higher ground.</span></h1>
+    <p class="lead">Explorer une identité « quantum » pour Starknet Ecosystem sans la dénaturer : on garde le noir, l'orange, Poppins et le pixel, on ajoute la lueur nébuleuse de la L1 et l'idée de superposition.</p>
+    <div class="principles">
+      <div><b>Garder</b><span>Noir, orange, Poppins Bold, la police pixel, le point final orange.</span></div>
+      <div><b>Ajouter</b><span>Une seule lueur pixel violet → orange → crème, le déchiffrage, les pastilles.</span></div>
+      <div><b>Éviter</b><span>Copier la DA officielle L1 (nébuleuse plein cadre, Title Case) et les crochets.</span></div>
+    </div>
+  </div>
+</header>
+
+<!-- 01 LOGO -->
+<section id="logo"><div class="wrap">
+  <div class="sec-head"><span class="num">01</span><h2>Logo</h2></div>
+  <p class="sec-intro">Quatre pistes, de la plus prudente à la plus audacieuse. Chaque piste est testée en grand, en avatar X (rond), et aux petites tailles (48, 32, 16 px) sur fond sombre et clair. Le bouton « Voir sur X » l'applique à la maquette du profil plus bas.</p>
+  <div class="logos" id="logoCards"></div>
+</div></section>
+
+<!-- 01b A COLOR -->
+<section id="couleur-a"><div class="wrap">
+  <div class="sec-head"><span class="num">01b</span><h2>Piste A · quelle couleur ?</h2></div>
+  <p class="sec-intro">Même symbole, même anneau pixel, trois couleurs. En dessous de chaque version, un bout de fil X en mode sombre : les comptes officiels (Starknet, désormais en noir) sont représentés par des avatars neutres, pour voir lequel ressort.</p>
+  <div class="logos variants" id="aVariants"></div>
+</div></section>
+
+<!-- 02 WORDMARK -->
+<section id="wordmark"><div class="wrap">
+  <div class="sec-head"><span class="num">02</span><h2>Wordmark</h2></div>
+  <p class="sec-intro">Poppins Bold, en phrase normale, avec le point final orange qu'on utilise déjà dans « Explore. Build. Ship. ». Le symbole suit la piste choisie.</p>
+  <div class="lockups">
+    <div class="lockup"><span class="lk-mark" data-size="72"></span><span class="word">Starknet Ecosystem<span class="o">.</span></span></div>
+    <div class="lockup light"><span class="lk-mark" data-size="64"></span><span class="stack">Starknet<br>Ecosystem<span class="o">.</span></span></div>
+    <div class="lockup" style="flex-direction:column;align-items:flex-start;justify-content:center;gap:18px">
+      <span class="pill"><span class="dot"></span>Starknet Ecosystem</span>
+      <span class="spaced">STARKNET-ECOSYSTEM.COM</span>
+    </div>
+    <div class="lockup" style="justify-content:center"><span class="word" style="font-size:52px">Explore<span class="o">.</span> Build<span class="o">.</span> Ship<span class="o">.</span></span></div>
+  </div>
+</div></section>
+
+<!-- 03 COLORS -->
+<section id="couleurs"><div class="wrap">
+  <div class="sec-head"><span class="num">03</span><h2>Couleurs</h2></div>
+  <p class="sec-intro">Une base presque noire, l'orange comme seul accent fort, et la palette nébuleuse réservée à la lueur et aux détails « quantum ».</p>
+  <div class="swatches">
+    <div class="sw"><div class="chip" style="background:#0B0B0E;border-bottom:1px solid var(--line)"></div><div class="info"><b>Void</b>#0B0B0E<br><span>Fond</span></div></div>
+    <div class="sw"><div class="chip" style="background:#141418"></div><div class="info"><b>Ink</b>#141418<br><span>Cartes, surfaces</span></div></div>
+    <div class="sw"><div class="chip" style="background:#96969E"></div><div class="info"><b>Gray</b>#96969E<br><span>Sous-titres</span></div></div>
+    <div class="sw"><div class="chip" style="background:#F05A28"></div><div class="info"><b>Orange</b>#F05A28<br><span>Accent unique</span></div></div>
+    <div class="sw"><div class="chip" style="background:#8C52E0"></div><div class="info"><b>Violet</b>#8C52E0<br><span>Détails quantum</span></div></div>
+    <div class="sw"><div class="chip" style="background:#FAC882"></div><div class="info"><b>Cream</b>#FAC882<br><span>Cœur de la lueur</span></div></div>
+  </div>
+  <div class="ramp" id="ramp"></div>
+  <div class="ramp-labels"><span>void</span><span>violet haze</span><span>rose</span><span>orange</span><span>cream core</span></div>
+  <div class="note"><b>À trancher :</b> le site utilise aujourd'hui l'orange <span style="color:#FF6B35">#FF6B35</span> et X utilise <span style="color:#F05A28">#F05A28</span>. Je propose d'aligner tout sur #F05A28, un peu plus profond, qui tient mieux à côté du violet.</div>
+</div></section>
+
+<!-- 04 TYPE -->
+<section id="typo"><div class="wrap">
+  <div class="sec-head"><span class="num">04</span><h2>Typo</h2></div>
+  <p class="sec-intro">Trois voix, pas une de plus.</p>
+  <div class="type">
+    <div class="spec"><div class="spaced">Poppins Bold</div><div class="sample" style="font-weight:700">Built for <span class="o">Q-Day</span>.</div><div class="role">Titres, posts, bannières. En phrase normale, un mot-clé en orange.</div></div>
+    <div class="spec"><div class="spaced">Poppins Medium</div><div class="sample" style="font-size:30px;color:var(--gray);line-height:1.3">Post-quantum, AI-ready. Built to last.</div><div class="role">Sous-titres, texte courant, pastilles en capitales espacées.</div></div>
+    <div class="spec"><div class="spaced">Geist Pixel</div><div class="sample pixel" style="color:var(--orange)">41 DAYS</div><div class="role">Chiffres, compteurs, données. C'est la « texture quantum » dans la typo.</div></div>
+  </div>
+</div></section>
+
+<!-- 05 MOTIFS -->
+<section id="motifs"><div class="wrap">
+  <div class="sec-head"><span class="num">05</span><h2>Motifs</h2></div>
+  <p class="sec-intro">Les éléments récurrents qui font qu'on reconnaît un visuel sans voir le logo.</p>
+  <div class="motifs">
+    <div class="motif"><h4>La lueur pixel</h4><canvas id="glowDemo"></canvas><div style="display:flex;gap:8px"><button class="btn" id="reseed">Nouveau seed</button><span class="muted" style="color:var(--dim);font-size:12px;align-self:center">une seule lueur, toujours dans un coin</span></div></div>
+    <div class="motif"><h4>Le déchiffrage</h4><div class="decrypt-demo" id="decryptDemo">Post-quantum.</div><div style="display:flex;gap:8px;flex-wrap:wrap" id="decryptBtns"></div><p style="color:var(--gray);font-size:13px;line-height:1.6">Des caractères violets aléatoires qui se fixent un par un. Pour les intros vidéo, le hero du site, les chiffres.</p></div>
+    <div class="motif"><h4>Les cartes de chiffres</h4><div class="stats"><div class="stat"><div class="n" id="statDays">41</div><div class="l">Days to testnet</div></div><div class="stat"><div class="n">Q1 27</div><div class="l">Mainnet target</div></div><div class="stat"><div class="n">100%</div><div class="l">Hash-based sigs</div></div></div></div>
+    <div class="motif"><h4>Pastilles et footer</h4><div style="display:flex;gap:10px;flex-wrap:wrap"><span class="pill"><span class="dot"></span>Starknet Ecosystem</span><span class="pill ghost">Starknet L1</span><span class="pill ghost">Privacy</span><span class="pill ghost">Bitcoin</span></div><div class="footer-demo"><span class="spaced">STARKNET-ECOSYSTEM.COM</span><span style="color:var(--gray)">l1.starknet.io</span></div></div>
+  </div>
+</div></section>
+
+<!-- 06 X PROFILE -->
+<section id="x"><div class="wrap">
+  <div class="sec-head"><span class="num">06</span><h2>Profil X</h2></div>
+  <p class="sec-intro">Maquette du profil @StarknetEco en mode sombre. Le header est celui déjà validé en DA v4 (phase L1). Change l'avatar, le nom et la bio à droite.</p>
+  <div class="xgrid">
+    <div class="xmock">
+      <div class="hdr"></div>
+      <div class="av" id="xAvatar"></div>
+      <div class="body">
+        <div class="name" id="xName">Starknet Ecosystem 🏔️ <svg width="20" height="20" viewBox="0 0 24 24"><path fill="#1D9BF0" d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91C2.63 9.33 1.75 10.57 1.75 12s.88 2.67 2.2 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34z"/><path fill="#fff" d="M10.54 16.2l-3.6-3.6 1.4-1.42 2.2 2.2 5.1-5.1 1.4 1.42z"/></svg></div>
+        <div class="handle">@StarknetEco</div>
+        <div class="bio" id="xBio"></div>
+        <div class="meta"><span>🗂 Community</span><span id="xLoc">📍 higher ground 🏔️</span><a href="#">starknet-ecosystem.com</a><span>🗓 Joined March 2022</span></div>
+        <div class="ff"><b>354</b> <span class="muted">Following</span> &nbsp; <b>37.8K</b> <span class="muted">Followers</span></div>
+      </div>
+      <div class="tabs"><div class="on">Posts</div><div>Replies</div><div>Media</div><div>Articles</div></div>
+      <div class="pinned">📌 Pinned</div>
+      <div class="post"><div class="pav" id="xPostAv"></div><div style="flex:1;min-width:0">
+        <div style="font-size:15px"><b>Starknet Ecosystem</b> <span class="muted">@StarknetEco · 3h</span></div>
+        <div class="txt"><span id="xPostDays">41</span> days to starknet L1 testnet.<br>quantum-ready. AI-safe. built to last.</div>
+        <img class="media" src="assets/v4-built-for-qday.png" alt="">
+      </div></div>
+    </div>
+    <div class="xside">
+      <div class="group"><h3>Avatar</h3><div class="switch" id="avSwitch"></div></div>
+      <div class="group"><h3>Nom</h3>
+        <div class="opt on" data-name="Starknet Ecosystem 🏔️"><b>Phase L1</b>Starknet Ecosystem 🏔️</div>
+        <div class="opt" data-name="Starknet Ecosystem 🥷"><b>Actuel</b>Starknet Ecosystem 🥷</div>
+      </div>
+      <div class="group"><h3>Bio</h3>
+        <div class="opt" data-bio="The Starknet ecosystem directory. 300+ projects. Weekly recap every sunday ☕️&#10;&#10;Explore, build, ship."><b>Proche de l'actuelle</b>The Starknet ecosystem directory. 300+ projects. Weekly recap every sunday ☕️ Explore, build, ship.</div>
+        <div class="opt on" data-bio="300+ projects building on Starknet.&#10;privacy, bitcoin, post-quantum.&#10;recap every sunday ☕️"><b>Trio quantum</b>300+ projects building on Starknet. privacy, bitcoin, post-quantum. recap every sunday ☕️</div>
+        <div class="opt" data-bio="Everything shipping on Starknet, on the road to L1.&#10;300+ projects · recap every sunday ☕️"><b>Road to L1</b>Everything shipping on Starknet, on the road to L1. 300+ projects · recap every sunday ☕️</div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 07 APPLICATIONS -->
+<section id="apps"><div class="wrap">
+  <div class="sec-head"><span class="num">07</span><h2>Applications</h2></div>
+  <p class="sec-intro">La même identité sur le site, l'aperçu des liens partagés sur X et l'onglet du navigateur.</p>
+  <div class="apps">
+    <div class="site">
+      <canvas id="siteGlow"></canvas>
+      <div class="bar"><span class="new">NEW</span><span style="color:#3F3F46">|</span><span><span class="pixel o" id="siteDays">41</span> days to Starknet L1 testnet. <b style="color:#fff">Discover Starknet L1</b></span><span class="o">→</span></div>
+      <div class="nav"><span class="brand"><span class="lk-mark" data-size="30"></span>STARKNET ECOSYSTEM</span><span class="links"><span>Explore</span><span>Build</span><span>Grants</span><span>Metrics</span></span><span class="pill ghost" style="height:30px">STRK <span class="pixel" style="color:#fff">$0.1842</span></span></div>
+      <div class="content">
+        <span class="pill"><span class="dot"></span>Starknet Ecosystem</span>
+        <h1>Build the<br><span class="px" data-decrypt="unimaginable.">unimaginable.</span></h1>
+        <p>Bitcoin. Privacy. Post-quantum. Hundreds of teams shipping on a high-performance ZK ecosystem built to scale.</p>
+        <div class="ctas"><span>Explore Projects →</span><span>Submit Project</span></div>
+      </div>
+    </div>
+    <div class="duo">
+      <div><div class="card-x"><canvas id="ogCanvas" width="1200" height="630"></canvas><div class="u">From starknet-ecosystem.com</div></div><p style="color:var(--gray);font-size:13px;margin-top:12px">Image OG : ce qu'on voit chaque fois que le lien du site est partagé.</p></div>
+      <div><div class="tabs-mock"><div class="tab"><span class="fav" data-size="16"></span>Starknet Ecosystem | Explore 300+…<span style="margin-left:auto;color:#71717A">✕</span></div><div class="page"><span class="fav" data-size="16"></span><span class="fav" data-size="32"></span><span class="fav" data-size="48"></span><span class="fav" data-size="96"></span></div></div><p style="color:var(--gray);font-size:13px;margin-top:12px">Favicon en taille réelle : c'est là que les pistes à pixels se jugent.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- RECO -->
+<section><div class="wrap">
+  <div class="sec-head"><span class="num">→</span><h2>Ma reco</h2></div>
+  <div class="reco-box">
+    <ol>
+      <li><b>Logo : piste A, en orange.</b> On garde le symbole que 37.8K followers connaissent, l’anneau pixel apporte le côté quantum. Starknet étant passé en noir, notre orange devient justement ce qui nous distingue du compte officiel.</li>
+      <li><b>Couleur : tout aligner sur #F05A28.</b></li>
+      <li><b>X : nom 🏔️, bio « trio quantum », header L1</b> jusqu'au mainnet, puis retour au header classique.</li>
+      <li><b>Site ensuite :</b> lueur pixel et déchiffrage dans le hero, sous-titre « Bitcoin. Privacy. Post-quantum. », nouvelle image OG.</li>
+    </ol>
+    <div class="note" style="margin-top:0">Ce sont des explorations, rien n'est appliqué. Valide la couleur de la piste A, et je la décline proprement : fichiers SVG/PNG pour l'avatar X, favicon, image OG et wordmark.</div>
+  </div>
+</div></section>
+
+<footer class="end"><div class="wrap"><span class="spaced">STARKNET-ECOSYSTEM.COM</span><span style="color:var(--dim);font-size:12px">identity lab · not official Starknet branding</span></div></footer>
+
+<script>
+// ---------- Palette & noise ----------
+const STOPS = [[0,[11,11,14]],[50,[36,26,56]],[90,[70,40,120]],[125,[115,55,140]],[155,[175,75,125]],[180,[220,100,95]],[200,[240,140,80]],[222,[250,200,130]],[240,[250,240,215]],[255,[255,255,255]]];
+const LUT = (() => { const out = []; for (let v = 0; v < 256; v++) { for (let k = 0; k < STOPS.length - 1; k++) { const [a, ca] = STOPS[k], [b, cb] = STOPS[k + 1]; if (v >= a && v <= b) { const t = (v - a) / (b - a); out.push(ca.map((c, i) => Math.round(c + (cb[i] - c) * t))); break; } } } return out; })();
+const rgb = v => { const c = LUT[Math.max(0, Math.min(255, v | 0))]; return `rgb(${c[0]},${c[1]},${c[2]})`; };
+function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function valueNoise(r, cw, ch) { const g = []; for (let i = 0; i <= ch; i++) { g.push([]); for (let j = 0; j <= cw; j++) g[i].push(r()); } const s = t => t * t * (3 - 2 * t); return (u, v) => { const x = u * cw, y = v * ch, x0 = Math.min(cw - 1, x | 0), y0 = Math.min(ch - 1, y | 0), fx = s(x - x0), fy = s(y - y0); const a = g[y0][x0] + (g[y0][x0 + 1] - g[y0][x0]) * fx, b = g[y0 + 1][x0] + (g[y0 + 1][x0 + 1] - g[y0 + 1][x0]) * fx; return a + (b - a) * fy; }; }
+function fbm(r, aspect) { const oct = [[5, .5], [12, .45], [30, .35], [70, .5]].map(([c, w]) => [valueNoise(r, c, Math.max(2, Math.round(c / aspect))), w]); return (u, v) => { let acc = .5; for (const [n, w] of oct) acc = acc * (1 - w) + n(u, v) * w; return Math.max(0, Math.min(1, (acc - .5) * 3.2 + .5)); }; }
+
+// Corner glow field, ported from nebula.corner_glow_field (top-right corner).
+function glowField(gw, gh, seed, reach = .52) {
+  const r = rng(seed), tex = fbm(r, gw / gh), f = new Float32Array(gw * gh);
+  const R = gw * reach, cx = gw * 1.02, cy = R * .25;
+  for (let y = 0; y < gh; y++) for (let x = 0; x < gw; x++) {
+    const dx = (x - cx) / R, dy = (y - cy) / (R * .75), d = Math.sqrt(dx * dx + dy * dy);
+    const radial = Math.pow(Math.max(0, 1 - d), 2.1);
+    const t = .55 + .45 * tex(x / gw, y / gh);
+    f[y * gw + x] = Math.min(232, Math.max(0, radial * t * 255 + (r() - .5) * 28));
+  }
+  return f;
+}
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function drawGlow(canvas, { seed = 5, cell = 8, reach = .52, animate = true } = {}) {
+  const dpr = devicePixelRatio || 1, W = canvas.clientWidth, H = canvas.clientHeight;
+  canvas.width = W * dpr; canvas.height = H * dpr;
+  const ctx = canvas.getContext("2d"); ctx.scale(dpr, dpr);
+  const gw = Math.ceil(W / cell), gh = Math.ceil(H / cell), f = glowField(gw, gh, seed, reach);
+  ctx.fillStyle = "#0B0B0E"; ctx.fillRect(0, 0, W, H);
+  const cells = []; for (let i = 0; i < f.length; i++) if (f[i] > 14) cells.push(i);
+  const order = cells.map(i => [i, Math.random()]).sort((a, b) => a[1] - b[1]).map(a => a[0]);
+  const paint = i => { ctx.fillStyle = rgb(f[i]); ctx.fillRect((i % gw) * cell, ((i / gw) | 0) * cell, cell, cell); };
+  if (!animate || reduced) { order.forEach(paint); return; }
+  let k = 0; const per = Math.ceil(order.length / 50);
+  (function step() { for (let n = 0; n < per && k < order.length; n++, k++) paint(order[k]); if (k < order.length) requestAnimationFrame(step); else twinkle(); })();
+  function twinkle() { // a few bright cells breathe, like an unstable qubit
+    const bright = cells.filter(i => f[i] > 150); if (!bright.length) return;
+    setInterval(() => { for (let n = 0; n < 6; n++) { const i = bright[(Math.random() * bright.length) | 0]; const v = f[i] * (.75 + Math.random() * .4); ctx.fillStyle = rgb(v); ctx.fillRect((i % gw) * cell, ((i / gw) | 0) * cell, cell, cell); } }, 140);
+  }
+}
+
+// ---------- Decrypt ----------
+const GLYPHS = "01|⟩ψ#*+/<>▚▞░▒";
+function decrypt(el, text, dur = 1100) {
+  if (reduced) { el.textContent = text; return; }
+  const start = performance.now(), n = text.length;
+  (function frame(now) {
+    const p = Math.min(1, (now - start) / dur), locked = Math.floor(p * n);
+    el.innerHTML = "";
+    for (let i = 0; i < n; i++) {
+      const ch = text[i];
+      if (i < locked || ch === " ") el.append(ch);
+      else { const s = document.createElement("span"); s.style.color = "#8C52E0"; s.textContent = GLYPHS[(Math.random() * GLYPHS.length) | 0]; el.append(s); }
+    }
+    if (p < 1) requestAnimationFrame(frame);
+  })(start);
+}
+
+// ---------- Logos (SVG strings, viewBox 200) ----------
+const disc = '<circle cx="100" cy="100" r="100" fill="#0B0B0E"/>';
+const wrapSvg = (inner, size, id) => `<svg viewBox="0 0 200 200" width="${size}" height="${size}" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
+function ramp(t) { return rgb(60 + t * 175); }
+
+function ringAvatar(img) {
+  const r = rng(11), c = 7; let ring = "";
+  for (let y = 0; y < 200; y += c) for (let x = 0; x < 200; x += c) { const dx = x + c / 2 - 100, dy = y + c / 2 - 100, d = Math.hypot(dx, dy); if (d < 86 || d > 100) continue; const a = Math.atan2(-dy, dx), t = (Math.cos(a - Math.PI / 4) + 1) / 2; if (r() > .35 + t * .6) continue; ring += `<rect x="${x}" y="${y}" width="${c}" height="${c}" fill="${ramp(t * .95 + r() * .05)}"/>`; }
+  return `<defs><clipPath id="clipA"><circle cx="100" cy="100" r="84"/></clipPath></defs>${disc}${ring}<image href="${img}" x="10" y="10" width="180" height="180" clip-path="url(#clipA)" preserveAspectRatio="xMidYMid slice" transform="translate(100 100) scale(1.06) translate(-100 -100)"/>`;
+}
+const LOGOS = {
+  A: { name: "Évolution", tag: "choisi", reco: true,
+    desc: "On garde l'avatar actuel, reconnu par 37.8K followers. Seul l'anneau orange devient un anneau de pixels nébuleuse, plus lumineux en haut à droite comme la lueur.",
+    svg() { return ringAvatar("assets/avatar-orange.png"); } },
+  B: { name: "L'étoile pixel", tag: "équilibré",
+    desc: "L'étoile à 4 branches, déjà présente dans l'avatar actuel et dans le logo Starknet, isolée et pixelisée. Cœur crème, branches orange, halo violet : la lueur L1 condensée en un signe.",
+    svg() { const r = rng(4), N = 17, cell = 8, off = 100 - N * cell / 2, c = (N - 1) / 2; let s = disc;
+      for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const dx = Math.abs(i - c), dy = Math.abs(j - c), k = (Math.pow(dx, .62) + Math.pow(dy, .62)) / Math.pow(c, .62), x = off + i * cell, y = off + j * cell;
+        if (k <= 1.0) { const col = k < .3 ? "#FAF0D7" : k < .48 ? "#FAC882" : k < .7 ? "#F08C50" : "#F05A28"; s += `<rect x="${x}" y="${y}" width="${cell}" height="${cell}" fill="${col}"/>`; }
+        else { const d = Math.hypot(dx, dy) / c; if (d < 1 && r() < .5 * (1 - d)) s += `<rect x="${x}" y="${y}" width="${cell}" height="${cell}" fill="${r() < .5 ? "#462878" : "#73378C"}" opacity=".9"/>`; } }
+      return s; } },
+  C: { name: "Le point en superposition", tag: "alternative",
+    desc: "Notre point orange (Explore. Build. Ship., les pastilles, le NEW du site) dans deux états à la fois : un point plein, et son double en pixels violets. Là où ils se recouvrent, les pixels deviennent crème. Simple, propre à nous, lisible à 16 px.",
+    svg() { const cell = 10, R = 46, a = [84, 116], b = [118, 82]; let s = disc + `<circle cx="${a[0]}" cy="${a[1]}" r="${R}" fill="#F05A28"/>`;
+      for (let y = 0; y < 200; y += cell) for (let x = 0; x < 200; x += cell) { const px = x + cell / 2, py = y + cell / 2, db = Math.hypot(px - b[0], py - b[1]); if (db > R) continue; const inA = Math.hypot(px - a[0], py - a[1]) <= R; const solid = db < R * .62 || ((x / cell + y / cell) % 2 === 0);
+        if (inA) s += `<rect x="${x}" y="${y}" width="${cell}" height="${cell}" fill="#FAC882"/>`; else if (solid) s += `<rect x="${x}" y="${y}" width="${cell}" height="${cell}" fill="#8C52E0"/>`; }
+      return s; } },
+  D: { name: "Le ket |e⟩", tag: "audacieux",
+    desc: "La notation de Dirac des états quantiques, |ψ⟩, appliquée à « eco ». Très typé, parle aux devs et aux nerds crypto. Moins évident pour le grand public, et plus fragile en petit.",
+    svg() { return disc + `<rect x="44" y="52" width="13" height="96" fill="#FFFFFF"/><text x="99" y="130" text-anchor="middle" font-family="Poppins" font-weight="700" font-size="92" fill="#FFFFFF">e</text><polyline points="134,52 164,100 134,148" fill="none" stroke="#F05A28" stroke-width="13" stroke-linejoin="miter"/>`; } },
+};
+const VARIANTS = {
+  "A·orange": { name: "Orange", tag: "ma reco", reco: true,
+    desc: "Le symbole reste orange (#F05A28), l'anneau porte le violet. On reste reconnaissable, et on se distingue du compte officiel passé en noir.",
+    svg() { return ringAvatar("assets/avatar-orange.png"); } },
+  "A·mono": { name: "Mono", tag: "comme Starknet",
+    desc: "Symbole blanc sur noir, à la manière du nouveau logo Starknet. Très propre, mais on ressemble au compte officiel et l'avatar se fond dans le fil sombre.",
+    svg() { return ringAvatar("assets/avatar-mono.png"); } },
+  "A·nébuleuse": { name: "Nébuleuse", tag: "quantum",
+    desc: "Le symbole prend la lumière de la lueur : violet en bas à gauche, orange au centre, crème en haut à droite. Le plus « L1 », mais moins net en petit.",
+    svg() { return ringAvatar("assets/avatar-nebula.png"); } },
+};
+const ALL = { ...LOGOS, ...VARIANTS };
+let current = "A·orange";
+
+function renderLogoCards() {
+  const host = document.getElementById("logoCards");
+  host.innerHTML = Object.entries(LOGOS).map(([k, L]) => `
+    <div class="logo-card ${L.reco ? "reco" : ""}">
+      <span class="pill ${L.reco ? "" : "ghost"} tag">${L.reco ? '<span class="dot"></span>' : ""}${L.tag}</span>
+      <div class="stage"><div class="big">${wrapSvg(L.svg(), 190)}</div>
+        <div class="sizes">
+          <div class="row"><small>DARK</small>${wrapSvg(L.svg(), 48)}${wrapSvg(L.svg(), 32)}${wrapSvg(L.svg(), 16)}</div>
+          <div class="row"><small>LIGHT</small><div class="light">${wrapSvg(L.svg(), 48)}${wrapSvg(L.svg(), 32)}${wrapSvg(L.svg(), 16)}</div></div>
+        </div></div>
+      <div><div class="spaced" style="margin-bottom:8px">Piste ${k}</div><h3>${L.name}</h3></div>
+      <p>${L.desc}</p>
+      <div class="meta"><span></span><button class="btn" data-apply="${k}">Voir sur X ↓</button></div>
+    </div>`).join("");
+  host.querySelectorAll("[data-apply]").forEach(b => b.onclick = () => { setLogo(b.dataset.apply); document.getElementById("x").scrollIntoView({ behavior: "smooth" }); });
+}
+function renderVariants() {
+  const host = document.getElementById("aVariants");
+  host.innerHTML = Object.entries(VARIANTS).map(([k, L]) => `
+    <div class="logo-card ${L.reco ? "reco" : ""}">
+      <span class="pill ${L.reco ? "" : "ghost"} tag">${L.reco ? '<span class="dot"></span>' : ""}${L.tag}</span>
+      <div class="stage"><div class="big">${wrapSvg(L.svg(), 150)}</div>
+        <div class="sizes"><div class="row">${wrapSvg(L.svg(), 48)}${wrapSvg(L.svg(), 32)}${wrapSvg(L.svg(), 16)}</div></div></div>
+      <h3>${L.name}</h3><p>${L.desc}</p>
+      <div class="meta"><span></span><button class="btn" data-apply="${k}">Voir sur X ↓</button></div>
+      <div class="feed">${["@Starknet", "us", "@StarkWareLtd", "@ekuboprotocol"].map(h => `
+        <div class="frow"><div class="fav-av ${h === "us" ? "" : "neutral"}">${h === "us" ? wrapSvg(L.svg(), 40) : ""}</div>
+          <div class="flines"><b>${h === "us" ? "Starknet Ecosystem" : h.slice(1)}</b><i style="width:${h === "us" ? 88 : 64 + (h.length * 3) % 30}%"></i><i style="width:${h === "us" ? 70 : 52}%"></i></div></div>`).join("")}</div>
+    </div>`).join("");
+  host.querySelectorAll("[data-apply]").forEach(b => b.onclick = () => { setLogo(b.dataset.apply); document.getElementById("x").scrollIntoView({ behavior: "smooth" }); });
+}
+function setLogo(k) {
+  current = k; const L = ALL[k];
+  document.getElementById("xAvatar").innerHTML = wrapSvg(L.svg(), 134);
+  document.getElementById("xPostAv").innerHTML = wrapSvg(L.svg(), 40);
+  document.querySelectorAll(".lk-mark").forEach(el => el.innerHTML = wrapSvg(L.svg(), +el.dataset.size));
+  document.querySelectorAll(".fav").forEach(el => el.innerHTML = wrapSvg(L.svg(), +el.dataset.size));
+  document.querySelectorAll("#avSwitch .btn").forEach(b => b.classList.toggle("on", b.dataset.k === k));
+  drawOG();
+}
+
+// ---------- OG image ----------
+function drawOG() {
+  const cv = document.getElementById("ogCanvas"), ctx = cv.getContext("2d"), W = 1200, H = 630, cell = 10;
+  const gw = W / cell, gh = H / cell, f = glowField(gw, gh, 7, .55);
+  ctx.fillStyle = "#0B0B0E"; ctx.fillRect(0, 0, W, H);
+  for (let i = 0; i < f.length; i++) if (f[i] > 14) { ctx.fillStyle = rgb(f[i]); ctx.fillRect((i % gw) * cell, ((i / gw) | 0) * cell, cell, cell); }
+  // brand pill
+  ctx.strokeStyle = "#3A3A42"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.roundRect(64, 58, 300, 44, 22); ctx.fillStyle = "#0B0B0E"; ctx.fill(); ctx.stroke();
+  ctx.fillStyle = "#F05A28"; ctx.beginPath(); ctx.arc(88, 80, 6, 0, 7); ctx.fill();
+  ctx.fillStyle = "#fff"; ctx.font = "500 17px Poppins"; ctx.letterSpacing = "3px"; ctx.fillText("STARKNET ECOSYSTEM", 106, 86); ctx.letterSpacing = "0px";
+  // title
+  ctx.font = "700 76px Poppins"; ctx.fillStyle = "#fff"; ctx.fillText("Explore 300+ projects", 64, 360);
+  const w1 = ctx.measureText("building on ").width; ctx.fillText("building on ", 64, 446); ctx.fillStyle = "#F05A28"; ctx.fillText("Starknet", 64 + w1, 446);
+  ctx.fillStyle = "#fff"; ctx.fillText(".", 64 + w1 + ctx.measureText("Starknet").width, 446);
+  // footer
+  ctx.fillStyle = "#26262C"; ctx.fillRect(64, 540, W - 128, 1);
+  ctx.font = "500 16px Poppins"; ctx.fillStyle = "#5A5A62"; ctx.letterSpacing = "6px"; ctx.fillText("STARKNET-ECOSYSTEM.COM", 64, 580); ctx.letterSpacing = "0px";
+  ctx.fillStyle = "#96969E"; ctx.textAlign = "right"; ctx.fillText("privacy · bitcoin · post-quantum", W - 64, 580); ctx.textAlign = "left";
+}
+
+// ---------- Init ----------
+const days = Math.max(0, Math.ceil((new Date("2027-01-17T00:00:00Z") - Date.now()) / 864e5));
+["statDays", "xPostDays", "siteDays"].forEach(id => document.getElementById(id).textContent = days);
+const ramp_ = document.getElementById("ramp"); for (let v = 20; v <= 250; v += 10) { const d = document.createElement("div"); d.style.background = rgb(v); ramp_.append(d); }
+document.getElementById("avSwitch").innerHTML = Object.entries(ALL).filter(([k]) => k !== "A").map(([k, L]) => `<button class="btn" data-k="${k}">${k} · ${L.name}</button>`).join("");
+document.querySelectorAll("#avSwitch .btn").forEach(b => b.onclick = () => setLogo(b.dataset.k));
+document.querySelectorAll(".opt[data-name]").forEach(o => o.onclick = () => { document.querySelectorAll(".opt[data-name]").forEach(x => x.classList.remove("on")); o.classList.add("on"); document.getElementById("xName").firstChild.textContent = o.dataset.name + " "; });
+const bioOpts = document.querySelectorAll(".opt[data-bio]");
+const setBio = o => { bioOpts.forEach(x => x.classList.remove("on")); o.classList.add("on"); document.getElementById("xBio").textContent = o.dataset.bio; };
+bioOpts.forEach(o => o.onclick = () => setBio(o)); setBio(document.querySelector(".opt[data-bio].on"));
+const words = ["Post-quantum.", "Higher ground.", "Built for Q-Day.", "41 days."];
+words[3] = `${days} days.`;
+document.getElementById("decryptBtns").innerHTML = words.map(w => `<button class="btn">${w}</button>`).join("");
+document.querySelectorAll("#decryptBtns .btn").forEach((b, i) => b.onclick = () => decrypt(document.getElementById("decryptDemo"), words[i]));
+let seed = 5; document.getElementById("reseed").onclick = () => drawGlow(document.getElementById("glowDemo"), { seed: ++seed, cell: 8 });
+
+document.fonts.ready.then(() => {
+  renderLogoCards(); renderVariants(); setLogo(current);
+  drawGlow(document.getElementById("heroGlow"), { seed: 5, cell: 10, reach: .5 });
+  drawGlow(document.getElementById("glowDemo"), { seed, cell: 8 });
+  drawGlow(document.getElementById("siteGlow"), { seed: 9, cell: 8, reach: .5 });
+  document.querySelectorAll("[data-decrypt]").forEach((el, i) => setTimeout(() => decrypt(el, el.dataset.decrypt, 1200), 300 + i * 350));
+});
+</script>
+</body>
+</html>
