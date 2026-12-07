@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://rsms.me/inter/inter.css">
 <meta name="robots" content="noindex, nofollow">
 <title>Starknet Ecosystem — Identity lab · DA quantum</title>
 <style>
@@ -86,6 +87,108 @@ section { padding: 110px 0; border-bottom: 1px solid var(--line); }
 .fav-av.neutral { background: #0A0A0A; border: 1px solid #333639; }
 .flines { flex: 1; display: flex; flex-direction: column; gap: 6px; font-family: -apple-system, system-ui, sans-serif; font-size: 13px; color: #E7E9EA; }
 .flines i { display: block; height: 7px; border-radius: 4px; background: #2F3336; }
+
+/* Site before / after */
+.ba-switch { display: flex; gap: 8px; margin-bottom: 28px; position: sticky; top: 76px; z-index: 10; }
+.ba-label { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--gray); margin: 40px 0 12px; }
+.ba-label:first-child { margin-top: 0; }
+.mock { border: 1px solid var(--line); overflow: hidden; position: relative; }
+.ba.show-before .v-after, .ba:not(.show-before) .v-before { display: none; }
+.muted2 { color: var(--gray); }
+/* BEFORE = current site */
+.v-before { background: #000; padding: 40px; font-family: "Inter", -apple-system, system-ui, sans-serif; color: #fff; }
+.b-head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 26px; }
+.b-title { font-size: 44px; font-weight: 600; letter-spacing: -.03em; }
+.b-sub { color: #71717A; font-size: 14px; margin-top: 6px; }
+.b-search { border: 1px solid rgba(255,255,255,.12); padding: 12px 18px; width: 260px; color: #52525B; font-size: 14px; }
+.b-pills { display: flex; gap: 8px; margin-bottom: 26px; flex-wrap: wrap; }
+.b-pills span { height: 36px; padding: 0 16px; display: inline-flex; align-items: center; border: 1px solid rgba(255,255,255,.2); border-radius: 999px; font-size: 13px; color: #A1A1AA; }
+.b-pills span.on { background: #fff; color: #000; border-color: #fff; }
+.b-grid, .a-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.b-card { height: 230px; border: 1px solid rgba(255,255,255,.06); padding: 24px; position: relative; transition: border-color .3s; }
+.b-card:hover { border-color: #FF6B35; }
+.b-card img { width: 64px; height: 64px; display: block; margin-bottom: 22px; }
+.b-card .st { position: absolute; top: 28px; right: 24px; font-size: 10px; color: #71717A; letter-spacing: .1em; display: flex; align-items: center; gap: 8px; }
+.b-card .st i { width: 6px; height: 6px; border-radius: 50%; background: #22C55E; box-shadow: 0 0 10px #22C55E; }
+.b-card .nm { font-size: 20px; font-weight: 600; letter-spacing: -.02em; margin-bottom: 8px; }
+.b-card .tg { font-size: 11px; color: #71717A; letter-spacing: .05em; text-transform: uppercase; display: flex; gap: 8px; }
+.b-card .ix { position: absolute; bottom: 24px; right: 24px; font-size: 10px; color: rgba(255,255,255,.3); font-family: monospace; }
+.b-card .go { position: absolute; bottom: 22px; left: 24px; color: #FF6B35; opacity: 0; transition: opacity .3s; font-size: 14px; }
+.b-card:hover .go { opacity: 1; }
+.b-back { color: #A1A1AA; font-size: 13px; margin-bottom: 28px; }
+.b-phead { display: flex; align-items: center; gap: 18px; margin-bottom: 30px; }
+.b-phead img { width: 96px; height: 96px; }
+.b-pname { font-size: 26px; font-weight: 700; display: flex; align-items: center; gap: 12px; }
+.b-live { font-size: 10px; color: #71717A; letter-spacing: .1em; display: inline-flex; align-items: center; gap: 8px; font-weight: 500; }
+.b-live i { width: 6px; height: 6px; border-radius: 50%; background: #22C55E; box-shadow: 0 0 10px #22C55E; }
+.b-handle { color: #71717A; font-size: 14px; margin-top: 4px; }
+.b-socials { margin-left: auto; display: flex; gap: 10px; }
+.b-socials span, .a-socials span { width: 40px; height: 40px; border: 1px solid rgba(255,255,255,.2); display: flex; align-items: center; justify-content: center; color: #71717A; transition: all .2s; }
+.b-socials span:hover { border-color: #FF6B35; color: #FF6B35; }
+.b-about b { font-size: 18px; } .b-about p { color: #A1A1AA; line-height: 1.8; margin-top: 12px; max-width: 640px; }
+.b-kpis, .a-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.b-kpi { border: 1px solid rgba(255,255,255,.06); background: rgba(255,255,255,.02); padding: 20px; }
+.b-kpi .ic { color: #FF6B35; font-size: 14px; margin-bottom: 12px; display: flex; justify-content: space-between; }
+.b-kpi .ic small { color: #52525B; font-size: 9px; text-transform: uppercase; }
+.b-kpi .lb { font-size: 10px; color: #71717A; text-transform: uppercase; letter-spacing: .1em; }
+.b-kpi .vl { font-size: 24px; font-weight: 700; font-family: monospace; margin: 4px 0 8px; }
+.b-kpi .ch { font-size: 12px; } .b-kpi svg, .a-kpi svg { display: block; width: 100%; height: 40px; margin-top: 12px; }
+/* AFTER = quantum DA */
+.v-after { background: var(--void); padding: 40px; position: relative; }
+.v-after > *:not(.a-glowwrap) { position: relative; }
+.a-glowwrap { position: absolute; top: 0; right: 0; width: 55%; height: 320px; pointer-events: none; -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent); mask-image: linear-gradient(to bottom, #000 40%, transparent); opacity: .85; }
+.a-glowwrap canvas { width: 100%; height: 100%; display: block; }
+.a-kick { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; font-size: 14px; }
+.a-kick .hairline { width: 40px; height: 1px; background: var(--line2); }
+.a-head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 26px; }
+.a-title { font-size: 48px; font-weight: 700; letter-spacing: -.035em; line-height: 1; }
+.a-sub { color: var(--gray); font-size: 14px; margin-top: 10px; } .a-sub .pixel { color: #fff; }
+.a-search { border: 1px solid var(--line2); padding: 12px 18px; width: 260px; color: var(--dim); font-size: 14px; background: rgba(11,11,14,.8); }
+.a-pills { display: flex; gap: 8px; margin-bottom: 26px; flex-wrap: wrap; }
+.a-pills span { height: 34px; padding: 0 16px; display: inline-flex; align-items: center; border: 1px solid var(--line2); border-radius: 999px; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--gray); transition: all .2s; cursor: default; background: rgba(11,11,14,.8); }
+.a-pills span:hover { border-color: var(--violet); color: #fff; }
+.a-pills span.on { background: #fff; color: #000; border-color: #fff; }
+.a-card { height: 230px; border: 1px solid var(--line); background: #0F0F13; padding: 24px; position: relative; overflow: hidden; transition: border-color .3s; }
+.a-card canvas { position: absolute; top: 0; right: 0; width: 60%; height: 70%; opacity: 0; transition: opacity .5s; -webkit-mask-image: radial-gradient(circle at 100% 0, #000 20%, transparent 70%); mask-image: radial-gradient(circle at 100% 0, #000 20%, transparent 70%); }
+.a-card:hover { border-color: var(--violet); }
+.a-card:hover canvas { opacity: 1; }
+.a-card > *:not(canvas) { position: relative; }
+.a-card img { width: 56px; height: 56px; display: block; margin-bottom: 26px; border: 1px solid var(--line2); }
+.a-card .st { position: absolute; top: 24px; right: 24px; }
+.a-card .nm { font-size: 21px; font-weight: 700; letter-spacing: -.02em; margin-bottom: 12px; min-height: 30px; }
+.a-card .tg { display: flex; gap: 6px; }
+.a-card .tg span { height: 24px; padding: 0 10px; display: inline-flex; align-items: center; border: 1px solid var(--line2); border-radius: 999px; font-size: 10px; letter-spacing: .14em; color: var(--gray); }
+.a-card .ix { position: absolute; bottom: 22px; right: 24px; font-family: "GeistPixel"; font-size: 12px; color: var(--dim); }
+.a-card .go { position: absolute; bottom: 20px; left: 24px; font-size: 13px; color: #fff; opacity: 0; transform: translateY(6px); transition: all .3s; }
+.a-card:hover .go { opacity: 1; transform: none; }
+.pill.a-mini { height: 26px; padding: 0 12px; font-size: 10px; gap: 8px; background: rgba(11,11,14,.85); }
+.pill .dot.live { background: #22C55E; box-shadow: 0 0 8px #22C55E; }
+.pill .dot.test { background: #FAC882; }
+.a-banner { height: 200px; margin: -40px -40px 0; position: relative; border-bottom: 1px solid var(--line); }
+.a-banner canvas { width: 100%; height: 100%; display: block; }
+.a-bpill { position: absolute; top: 20px; right: 20px; background: rgba(11,11,14,.8); }
+.a-phead { display: flex; align-items: flex-end; gap: 20px; margin: -44px 0 34px; }
+.a-phead img { width: 104px; height: 104px; border: 4px solid var(--void); background: var(--void); }
+.a-pname { font-size: 34px; font-weight: 700; letter-spacing: -.03em; }
+.a-pmeta { display: flex; align-items: center; gap: 12px; margin-top: 8px; font-size: 14px; }
+.a-socials { margin-left: auto; display: flex; gap: 10px; }
+.a-socials span { border-color: var(--line2); color: var(--gray); }
+.a-socials span:hover { border-color: var(--violet); color: #fff; }
+.a-about b { font-size: 26px; letter-spacing: -.02em; } .a-about p { color: var(--gray); line-height: 1.8; margin-top: 12px; max-width: 640px; }
+.a-note { margin-top: 26px; font-size: 13px; color: var(--dim); border-top: 1px solid var(--line); padding-top: 16px; }
+.a-mhead { margin-bottom: 28px; }
+.a-kpi { border: 1px solid var(--line2); background: var(--void); padding: 20px; }
+.a-kpi .tp { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+.a-kpi .lb { font-size: 10px; color: var(--gray); text-transform: uppercase; letter-spacing: .18em; }
+.a-kpi .src { font-size: 9px; color: var(--dim); letter-spacing: .14em; border: 1px solid var(--line); padding: 3px 7px; border-radius: 999px; }
+.a-kpi .vl { font-family: "GeistPixel"; font-size: 32px; color: #fff; }
+.a-kpi .ch { display: inline-flex; margin-top: 10px; font-size: 11px; padding: 3px 8px; border-radius: 999px; }
+.a-kpi .ch.up { color: #22C55E; background: rgba(34,197,94,.1); } .a-kpi .ch.dn { color: #FF4444; background: rgba(255,68,68,.1); }
+.plan { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.plan-col { border: 1px solid var(--line); background: var(--ink); padding: 28px; }
+.plan-col h3 { font-size: 26px; letter-spacing: -.02em; margin: 6px 0 4px; }
+.plan-col ul { margin-top: 18px; padding-left: 18px; color: var(--gray); font-size: 14px; line-height: 1.6; display: flex; flex-direction: column; gap: 8px; }
+.plan-col ul b { color: #fff; }
 
 /* Wordmarks */
 .lockups { display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; }
@@ -191,6 +294,7 @@ footer.end { padding: 40px 0 60px; }
 footer.end .wrap { display: flex; justify-content: space-between; }
 
 @media (max-width: 1000px) {
+  .b-grid, .a-grid, .b-kpis, .a-kpis, .plan { grid-template-columns: 1fr; }
   .logos, .logos.variants, .lockups, .type, .motifs, .xgrid, .duo, .reco-box { grid-template-columns: 1fr; }
   .swatches { grid-template-columns: repeat(3, 1fr); }
   .xmock { max-width: 600px; }
@@ -205,7 +309,7 @@ footer.end .wrap { display: flex; justify-content: space-between; }
   <span class="pill"><span class="dot"></span>Starknet Ecosystem</span>
   <nav>
     <a href="#logo">Logo</a><a href="#wordmark">Wordmark</a><a href="#couleurs">Couleurs</a>
-    <a href="#typo">Typo</a><a href="#motifs">Motifs</a><a href="#x">Profil X</a><a href="#apps">Applications</a>
+    <a href="#typo">Typo</a><a href="#motifs">Motifs</a><a href="#x">Profil X</a><a href="#apps">Applications</a><a href="#site">Site</a><a href="#plan">Plan</a>
   </nav>
   <span class="pill ghost">Identity lab · v0.1</span>
 </div></div>
@@ -354,6 +458,88 @@ footer.end .wrap { display: flex; justify-content: space-between; }
   </div>
 </div></section>
 
+<!-- 08 SITE BEFORE / AFTER -->
+<section id="site"><div class="wrap">
+  <div class="sec-head"><span class="num">08</span><h2>Le site · avant / après</h2></div>
+  <p class="sec-intro">On garde l'orange, mais il devient rare : bouton principal, mot-clé, chiffres importants. Le reste du site passe au noir profond, au violet pour les interactions, à Poppins pour les titres et au pixel pour les chiffres. Bascule entre les deux versions, et survole les cartes en mode « Après ».</p>
+  <div class="ba-switch"><button class="btn" data-ba="before">Avant (actuel)</button><button class="btn on" data-ba="after">Après (DA quantum)</button></div>
+
+  <div class="ba" id="ba">
+    <div class="ba-label">Liste des projets · home</div>
+    <div class="mock mock-list">
+      <div class="v-before">
+        <div class="b-head"><div><div class="b-title">All Projects</div><div class="b-sub">236 projects building the future</div></div><div class="b-search">⌕ Search...</div></div>
+        <div class="b-pills"><span class="on">All</span><span>DeFi</span><span>Wallet</span><span>GameFi</span><span>Privacy</span><span>Infrastructure</span></div>
+        <div class="b-grid" id="gridBefore"></div>
+      </div>
+      <div class="v-after">
+        <div class="a-glowwrap"><canvas class="a-sectionglow"></canvas></div>
+        <div class="a-head"><div><div class="a-kick"><span class="pixel o">01</span> <span class="hairline"></span></div><div class="a-title">All projects<span class="o">.</span></div><div class="a-sub"><span class="pixel">236</span> projects building on Starknet</div></div><div class="a-search">⌕ Search projects</div></div>
+        <div class="a-pills"><span class="on">All</span><span>DeFi</span><span>Wallet</span><span>GameFi</span><span>Privacy</span><span>Infrastructure</span></div>
+        <div class="a-grid" id="gridAfter"></div>
+      </div>
+    </div>
+
+    <div class="ba-label">Page projet</div>
+    <div class="mock mock-project">
+      <div class="v-before">
+        <div class="b-back">← Back to Explore</div>
+        <div class="b-phead"><img src="assets/logos/ekubo.png" alt=""><div><div class="b-pname">Ekubo Protocol <span class="b-live"><i></i>LIVE</span></div><div class="b-handle">@EkuboProtocol</div></div><div class="b-socials"><span>𝕏</span><span>⌂</span><span>◎</span></div></div>
+        <div class="b-about"><b>About</b><p>Ekubo is the most capital-efficient AMM on Starknet, with concentrated liquidity and an extensible architecture.</p></div>
+      </div>
+      <div class="v-after">
+        <div class="a-banner"><canvas class="a-bannerglow" data-seed="ekubo"></canvas><span class="pill ghost a-bpill">DEFI</span></div>
+        <div class="a-phead"><img src="assets/logos/ekubo.png" alt=""><div><div class="a-pname">Ekubo Protocol<span class="o">.</span></div><div class="a-pmeta"><span class="pill a-mini"><span class="dot live"></span>Mainnet</span><span class="muted2">@EkuboProtocol</span></div></div><div class="a-socials"><span>𝕏</span><span>⌂</span><span>◎</span></div></div>
+        <div class="a-about"><div class="a-kick"><span class="pixel o">01</span> <span class="hairline"></span></div><b>About<span class="o">.</span></b><p>Ekubo is the most capital-efficient AMM on Starknet, with concentrated liquidity and an extensible architecture.</p></div>
+        <div class="a-note">Chaque projet a sa propre nébuleuse, générée à partir de son id. Elle sert aussi d'image de partage sur X.</div>
+      </div>
+    </div>
+
+    <div class="ba-label">Metrics</div>
+    <div class="mock mock-metrics">
+      <div class="v-before">
+        <div class="b-title" style="font-size:34px;margin-bottom:22px">Metrics</div>
+        <div class="b-kpis" id="kpiBefore"></div>
+      </div>
+      <div class="v-after">
+        <div class="a-glowwrap"><canvas class="a-sectionglow"></canvas></div>
+        <div class="a-mhead"><span class="pill"><span class="dot live"></span>Live dashboard</span><div class="a-title" style="margin-top:18px">Metrics<span class="o">.</span></div></div>
+        <div class="a-kpis" id="kpiAfter"></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 09 PLAN -->
+<section id="plan"><div class="wrap">
+  <div class="sec-head"><span class="num">09</span><h2>Ce qui change, partout</h2></div>
+  <p class="sec-intro">Pas seulement la home : la DA passe par le thème global, donc tout le site suit. Découpé en 3 PR.</p>
+  <div class="plan">
+    <div class="plan-col"><div class="spaced">PR 1</div><h3>Fondations</h3><p class="muted2">Petit diff, effet visible partout.</p><ul>
+      <li><b>Orange rare</b> : environ 120 usages aujourd'hui, ramenés à 4 rôles (bouton principal, mot-clé, chiffres importants, NEW).</li>
+      <li><b>Violet #8C52E0</b> pour les interactions : survol, focus, sélection, filtres.</li>
+      <li><b>Fonds</b> : #000 → #0B0B0E, surfaces #141418, lignes #26262C.</li>
+      <li><b>Titres en Poppins Bold</b> avec point final orange. Inter reste pour le texte.</li>
+      <li><b>Chiffres en Geist Pixel</b> partout.</li>
+      <li><b>Grain → une lueur pixel par page</b>, forme différente sur chaque page.</li>
+      <li><b>Testnet</b> : jaune fluo → crème #FAC882.</li></ul></div>
+    <div class="plan-col"><div class="spaced">PR 2</div><h3>Composants</h3><p class="muted2">Ce qu'on voit le plus souvent.</p><ul>
+      <li><b>Cartes projets</b> : bordure fine, au survol bordure violette, mini-lueur dans le coin, nom qui se déchiffre. Badges en pastilles.</li>
+      <li><b>Filtres</b> : actif blanc, survol violet.</li>
+      <li><b>En-têtes de section</b> numérotés en pixel.</li>
+      <li><b>KPI</b> au style des bannières v4.</li>
+      <li><b>Graphiques</b> sur le dégradé nébuleuse, vert et rouge seulement pour +/−.</li>
+      <li><b>Chargements</b> qui apparaissent en pixels.</li>
+      <li><b>Header, footer, 404, toasts</b> alignés.</li></ul></div>
+    <div class="plan-col"><div class="spaced">PR 3</div><h3>Pages</h3><p class="muted2">L'identité page par page.</p><ul>
+      <li><b>Home</b> : lueur, déchiffrage, « Bitcoin. Privacy. Post-quantum. », section Road to L1.</li>
+      <li><b>Page projet</b> : bandeau avec la nébuleuse unique du projet, aussi utilisée en image de partage.</li>
+      <li><b>Academy, Grants, Tokens, Jobs, Metrics</b> : même modèle de hero.</li>
+      <li><b>Nouvelle page /l1</b>.</li>
+      <li><b>Images OG</b> dans la nouvelle DA.</li></ul></div>
+  </div>
+</div></section>
+
 <!-- RECO -->
 <section><div class="wrap">
   <div class="sec-head"><span class="num">→</span><h2>Ma reco</h2></div>
@@ -362,7 +548,7 @@ footer.end .wrap { display: flex; justify-content: space-between; }
       <li><b>Logo : piste A, en orange.</b> On garde le symbole que 37.8K followers connaissent, l’anneau pixel apporte le côté quantum. Starknet étant passé en noir, notre orange devient justement ce qui nous distingue du compte officiel.</li>
       <li><b>Couleur : tout aligner sur #F05A28.</b></li>
       <li><b>X : nom 🏔️, bio « trio quantum », header L1</b> jusqu'au mainnet, puis retour au header classique.</li>
-      <li><b>Site ensuite :</b> lueur pixel et déchiffrage dans le hero, sous-titre « Bitcoin. Privacy. Post-quantum. », nouvelle image OG.</li>
+      <li><b>Site : on garde l’orange mais il devient rare</b>, la DA passe par le thème global (section 08 et 09), en 3 PR. <b>Pour la home :</b> lueur pixel et déchiffrage dans le hero, sous-titre « Bitcoin. Privacy. Post-quantum. », nouvelle image OG.</li>
     </ol>
     <div class="note" style="margin-top:0">Ce sont des explorations, rien n'est appliqué. Valide la couleur de la piste A, et je la décline proprement : fichiers SVG/PNG pour l'avatar X, favicon, image OG et wordmark.</div>
   </div>
@@ -533,6 +719,45 @@ function drawOG() {
   ctx.fillStyle = "#96969E"; ctx.textAlign = "right"; ctx.fillText("privacy · bitcoin · post-quantum", W - 64, 580); ctx.textAlign = "left";
 }
 
+// ---------- Site before / after ----------
+const PROJECTS = [
+  ["strkBTC", "strkbtc", ["DeFi"], true], ["Ekubo Protocol", "ekubo", ["DeFi"], true], ["Vesu", "vesu", ["DeFi"], true],
+  ["Braavos", "braavos", ["Wallet"], true], ["Realms", "realms", ["GameFi"], true], ["Opus", "opus", ["DeFi"], false],
+];
+const hashSeed = str => { let h = 2166136261; for (const c of str) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
+function sparkPath(seed, w = 200, h = 40) { const r = rng(seed); let v = .5, d = ""; for (let i = 0; i <= 24; i++) { v = Math.max(.08, Math.min(.92, v + (r() - .45) * .22)); d += `${i ? "L" : "M"}${(i / 24 * w).toFixed(1)},${((1 - v) * h).toFixed(1)}`; } return d; }
+function renderSite() {
+  document.getElementById("gridBefore").innerHTML = PROJECTS.map(([n, l, t, live], i) => `
+    <div class="b-card"><img src="assets/logos/${l}.png" alt="">${live ? '<span class="st"><i></i>MAINNET</span>' : '<span class="st"><i style="background:#F59E0B;box-shadow:0 0 10px #F59E0B"></i>TESTNET</span>'}
+      <div class="nm">${n}</div><div class="tg">${t.map(x => `<span>${x}</span>`).join("")}</div><span class="go">↗</span><span class="ix">${String(i + 1).padStart(3, "0")}</span></div>`).join("");
+  document.getElementById("gridAfter").innerHTML = PROJECTS.map(([n, l, t, live], i) => `
+    <div class="a-card" data-name="${n}"><canvas data-seed="${l}"></canvas><img src="assets/logos/${l}.png" alt="">
+      <span class="pill a-mini st"><span class="dot ${live ? "live" : "test"}"></span>${live ? "Mainnet" : "Testnet"}</span>
+      <div class="nm">${n}</div><div class="tg">${t.map(x => `<span>${x.toUpperCase()}</span>`).join("")}</div><span class="go">View project <span class="o">→</span></span><span class="ix">${String(i + 1).padStart(3, "0")}</span></div>`).join("");
+  document.querySelectorAll(".a-card").forEach(c => c.addEventListener("mouseenter", () => decrypt(c.querySelector(".nm"), c.dataset.name, 500)));
+  const K = [["TVL", "$487.2M", 2.41, "DefiLlama"], ["24h volume", "$96.8M", -4.12, "DefiLlama"], ["STRK staked", "1.12B", 0.83, "Voyager"], ["BTC staked", "1,842", 5.67, "Endur"]];
+  document.getElementById("kpiBefore").innerHTML = K.map(([lb, vl, ch, src], i) => `
+    <div class="b-kpi"><div class="ic"><span>◆</span><small>${src}</small></div><div class="lb">${lb}</div><div class="vl">${vl}</div>
+      <div class="ch" style="color:${ch >= 0 ? "#22C55E" : "#FF4444"}">${ch >= 0 ? "▲ +" : "▼ "}${ch.toFixed(2)}% <span style="color:#52525B">24h</span></div>
+      <svg viewBox="0 0 200 40" preserveAspectRatio="none"><path d="${sparkPath(i + 3)}" fill="none" stroke="#FF6B35" stroke-width="1.5"/></svg></div>`).join("");
+  document.getElementById("kpiAfter").innerHTML = K.map(([lb, vl, ch, src], i) => `
+    <div class="a-kpi"><div class="tp"><span class="lb">${lb}</span><span class="src">${src.toUpperCase()}</span></div><div class="vl">${vl}</div>
+      <span class="ch ${ch >= 0 ? "up" : "dn"}">${ch >= 0 ? "+" : ""}${ch.toFixed(2)}% · 24h</span>
+      <svg viewBox="0 0 200 40" preserveAspectRatio="none"><defs><linearGradient id="neb${i}" x1="0" x2="1"><stop offset="0" stop-color="#73378C"/><stop offset=".55" stop-color="#F05A28"/><stop offset="1" stop-color="#FAC882"/></linearGradient></defs><path d="${sparkPath(i + 3)}" fill="none" stroke="url(#neb${i})" stroke-width="2"/></svg></div>`).join("");
+}
+let siteGlowsDrawn = false;
+function drawSiteGlows() {
+  if (siteGlowsDrawn) return; siteGlowsDrawn = true;
+  document.querySelectorAll(".a-sectionglow").forEach((c, i) => drawGlow(c, { seed: 21 + i, cell: 8, reach: .75, animate: false }));
+  document.querySelectorAll(".a-card canvas").forEach(c => drawGlow(c, { seed: hashSeed(c.dataset.seed) % 1000, cell: 6, reach: .9, animate: false }));
+  document.querySelectorAll(".a-bannerglow").forEach(c => drawGlow(c, { seed: hashSeed(c.dataset.seed) % 1000, cell: 8, reach: .6, animate: false }));
+}
+document.querySelectorAll("[data-ba]").forEach(b => b.onclick = () => {
+  document.querySelectorAll("[data-ba]").forEach(x => x.classList.toggle("on", x === b));
+  document.getElementById("ba").classList.toggle("show-before", b.dataset.ba === "before");
+  if (b.dataset.ba === "after") drawSiteGlows();
+});
+
 // ---------- Init ----------
 const days = Math.max(0, Math.ceil((new Date("2027-01-17T00:00:00Z") - Date.now()) / 864e5));
 ["statDays", "xPostDays", "siteDays"].forEach(id => document.getElementById(id).textContent = days);
@@ -550,7 +775,7 @@ document.querySelectorAll("#decryptBtns .btn").forEach((b, i) => b.onclick = () 
 let seed = 5; document.getElementById("reseed").onclick = () => drawGlow(document.getElementById("glowDemo"), { seed: ++seed, cell: 8 });
 
 document.fonts.ready.then(() => {
-  renderLogoCards(); renderVariants(); setLogo(current);
+  renderLogoCards(); renderVariants(); setLogo(current); renderSite(); drawSiteGlows();
   drawGlow(document.getElementById("heroGlow"), { seed: 5, cell: 10, reach: .5 });
   drawGlow(document.getElementById("glowDemo"), { seed, cell: 8 });
   drawGlow(document.getElementById("siteGlow"), { seed: 9, cell: 8, reach: .5 });
