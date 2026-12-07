@@ -123,7 +123,7 @@ section { padding: 110px 0; border-bottom: 1px solid var(--line); }
 .b-live i { width: 6px; height: 6px; border-radius: 50%; background: #22C55E; box-shadow: 0 0 10px #22C55E; }
 .b-handle { color: #71717A; font-size: 14px; margin-top: 4px; }
 .b-socials { margin-left: auto; display: flex; gap: 10px; }
-.b-socials span, .a-socials span { width: 40px; height: 40px; border: 1px solid rgba(255,255,255,.2); display: flex; align-items: center; justify-content: center; color: #71717A; transition: all .2s; }
+.b-socials span, .a-socials span { width: 44px; height: 40px; font-size: 10px; letter-spacing: .08em; border: 1px solid rgba(255,255,255,.2); display: flex; align-items: center; justify-content: center; color: #71717A; transition: all .2s; }
 .b-socials span:hover { border-color: #FF6B35; color: #FF6B35; }
 .b-about b { font-size: 18px; } .b-about p { color: #A1A1AA; line-height: 1.8; margin-top: 12px; max-width: 640px; }
 .b-kpis, .a-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
@@ -294,6 +294,8 @@ footer.end { padding: 40px 0 60px; }
 footer.end .wrap { display: flex; justify-content: space-between; }
 
 @media (max-width: 1000px) {
+  .top .pill.ghost { display: none; }
+  .top nav { gap: 14px; font-size: 12px; }
   .b-grid, .a-grid, .b-kpis, .a-kpis, .plan { grid-template-columns: 1fr; }
   .logos, .logos.variants, .lockups, .type, .motifs, .xgrid, .duo, .reco-box { grid-template-columns: 1fr; }
   .swatches { grid-template-columns: repeat(3, 1fr); }
@@ -301,6 +303,71 @@ footer.end .wrap { display: flex; justify-content: space-between; }
   .site h1 { font-size: 52px; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* Grid children must be allowed to shrink below their content width */
+.logos > *, .lockups > *, .motifs > *, .type > *, .duo > *, .plan > *, .xgrid > *, .reco-box > *, .principles > * { min-width: 0; }
+
+@media (max-width: 640px) {
+  .wrap { padding: 0 18px; }
+  .top nav, .top .pill.ghost { display: none; }
+  .hero { min-height: 0; }
+  .hero .wrap { padding-top: 96px; padding-bottom: 56px; }
+  .hero h1 { font-size: 40px; }
+  .hero p.lead { font-size: 16px; }
+  .principles { grid-template-columns: 1fr; margin-top: 36px; }
+  section { padding: 64px 0; }
+  .sec-head { gap: 12px; } .sec-head .num { font-size: 16px; } .sec-head h2 { font-size: 28px; line-height: 1.15; }
+  .sec-intro { font-size: 15px; margin-bottom: 30px; }
+
+  .logo-card { padding: 20px; }
+  .logo-card .tag { position: static; align-self: flex-start; }
+  .logo-card .stage { flex-direction: column; align-items: flex-start; gap: 18px; }
+  .logo-card .big svg { width: 150px; height: 150px; }
+
+  .lockup { padding: 24px; min-height: 130px; flex-wrap: wrap; gap: 14px; }
+  .lockup .word { font-size: 26px !important; }
+  .lockup .stack { font-size: 24px; }
+  .swatches { grid-template-columns: repeat(2, 1fr); }
+  .spec { padding: 22px; } .spec .sample { font-size: 44px; }
+
+  .motif { padding: 20px; }
+  .decrypt-demo { font-size: 34px; min-height: 44px; }
+  .stats { gap: 8px; } .stat { padding: 12px; } .stat .n { font-size: 22px; } .stat .l { font-size: 9px; letter-spacing: .1em; }
+  .footer-demo { flex-direction: column; gap: 8px; }
+
+  .xgrid { gap: 28px; }
+  .xmock .av { width: 96px; height: 96px; margin-top: -48px; }
+
+  .site .bar { font-size: 10px; gap: 6px; padding: 0 8px; white-space: nowrap; }
+  .site .bar .cta-d { display: none; }
+  .site .nav { padding: 14px 18px; }
+  .site .nav .links, .site .nav .pill { display: none; }
+  .site .content { padding: 36px 18px 52px; }
+  .site h1 { font-size: 40px; }
+  .site p { font-size: 15px; }
+  .site .ctas { flex-wrap: wrap; }
+  .site .ctas span { padding: 14px 18px; }
+  .tabs-mock .tab { min-width: 0; width: 100%; }
+  .tabs-mock .page { gap: 14px; }
+
+  .ba-switch { top: 64px; background: var(--void); padding: 10px 0; }
+  .v-before, .v-after { padding: 22px; }
+  .a-banner { margin: -22px -22px 0; height: 150px; }
+  .b-head, .a-head { flex-direction: column; align-items: stretch; gap: 16px; }
+  .b-search, .a-search { width: 100%; }
+  .b-title, .a-title { font-size: 32px; }
+  .b-phead, .a-phead { flex-wrap: wrap; }
+  .b-socials, .a-socials { margin-left: 0; }
+  .b-phead img { width: 72px; height: 72px; }
+  .a-phead img { width: 84px; height: 84px; }
+  .b-pname { font-size: 22px; flex-wrap: wrap; } .a-pname { font-size: 26px; }
+  .b-kpis, .a-kpis { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .b-kpi, .a-kpi { padding: 14px; }
+  .b-kpi .vl { font-size: 18px; } .a-kpi .vl { font-size: 22px; }
+  .a-kpi .tp { flex-direction: column; align-items: flex-start; gap: 6px; }
+
+  footer.end .wrap { flex-direction: column; gap: 10px; }
+}
 </style>
 </head>
 <body>
@@ -442,7 +509,7 @@ footer.end .wrap { display: flex; justify-content: space-between; }
   <div class="apps">
     <div class="site">
       <canvas id="siteGlow"></canvas>
-      <div class="bar"><span class="new">NEW</span><span style="color:#3F3F46">|</span><span><span class="pixel o" id="siteDays">41</span> days to Starknet L1 testnet. <b style="color:#fff">Discover Starknet L1</b></span><span class="o">→</span></div>
+      <div class="bar"><span class="new">NEW</span><span style="color:#3F3F46">|</span><span><span class="pixel o" id="siteDays">41</span> days to Starknet L1 testnet. <b class="cta-d" style="color:#fff">Discover Starknet L1</b></span><span class="o">→</span></div>
       <div class="nav"><span class="brand"><span class="lk-mark" data-size="30"></span>STARKNET ECOSYSTEM</span><span class="links"><span>Explore</span><span>Build</span><span>Grants</span><span>Metrics</span></span><span class="pill ghost" style="height:30px">STRK <span class="pixel" style="color:#fff">$0.1842</span></span></div>
       <div class="content">
         <span class="pill"><span class="dot"></span>Starknet Ecosystem</span>
@@ -468,13 +535,13 @@ footer.end .wrap { display: flex; justify-content: space-between; }
     <div class="ba-label">Liste des projets · home</div>
     <div class="mock mock-list">
       <div class="v-before">
-        <div class="b-head"><div><div class="b-title">All Projects</div><div class="b-sub">236 projects building the future</div></div><div class="b-search">⌕ Search...</div></div>
+        <div class="b-head"><div><div class="b-title">All Projects</div><div class="b-sub">236 projects building the future</div></div><div class="b-search"><svg width="13" height="13" viewBox="0 0 24 24" style="vertical-align:-2px;margin-right:6px"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2"/></svg>Search...</div></div>
         <div class="b-pills"><span class="on">All</span><span>DeFi</span><span>Wallet</span><span>GameFi</span><span>Privacy</span><span>Infrastructure</span></div>
         <div class="b-grid" id="gridBefore"></div>
       </div>
       <div class="v-after">
         <div class="a-glowwrap"><canvas class="a-sectionglow"></canvas></div>
-        <div class="a-head"><div><div class="a-kick"><span class="pixel o">01</span> <span class="hairline"></span></div><div class="a-title">All projects<span class="o">.</span></div><div class="a-sub"><span class="pixel">236</span> projects building on Starknet</div></div><div class="a-search">⌕ Search projects</div></div>
+        <div class="a-head"><div><div class="a-kick"><span class="pixel o">01</span> <span class="hairline"></span></div><div class="a-title">All projects<span class="o">.</span></div><div class="a-sub"><span class="pixel">236</span> projects building on Starknet</div></div><div class="a-search"><svg width="13" height="13" viewBox="0 0 24 24" style="vertical-align:-2px;margin-right:6px"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2"/></svg>Search projects</div></div>
         <div class="a-pills"><span class="on">All</span><span>DeFi</span><span>Wallet</span><span>GameFi</span><span>Privacy</span><span>Infrastructure</span></div>
         <div class="a-grid" id="gridAfter"></div>
       </div>
@@ -484,12 +551,12 @@ footer.end .wrap { display: flex; justify-content: space-between; }
     <div class="mock mock-project">
       <div class="v-before">
         <div class="b-back">← Back to Explore</div>
-        <div class="b-phead"><img src="assets/logos/ekubo.png" alt=""><div><div class="b-pname">Ekubo Protocol <span class="b-live"><i></i>LIVE</span></div><div class="b-handle">@EkuboProtocol</div></div><div class="b-socials"><span>𝕏</span><span>⌂</span><span>◎</span></div></div>
+        <div class="b-phead"><img src="assets/logos/ekubo.png" alt=""><div><div class="b-pname">Ekubo Protocol <span class="b-live"><i></i>LIVE</span></div><div class="b-handle">@EkuboProtocol</div></div><div class="b-socials"><span>X</span><span>WEB</span><span>GIT</span></div></div>
         <div class="b-about"><b>About</b><p>Ekubo is the most capital-efficient AMM on Starknet, with concentrated liquidity and an extensible architecture.</p></div>
       </div>
       <div class="v-after">
         <div class="a-banner"><canvas class="a-bannerglow" data-seed="ekubo"></canvas><span class="pill ghost a-bpill">DEFI</span></div>
-        <div class="a-phead"><img src="assets/logos/ekubo.png" alt=""><div><div class="a-pname">Ekubo Protocol<span class="o">.</span></div><div class="a-pmeta"><span class="pill a-mini"><span class="dot live"></span>Mainnet</span><span class="muted2">@EkuboProtocol</span></div></div><div class="a-socials"><span>𝕏</span><span>⌂</span><span>◎</span></div></div>
+        <div class="a-phead"><img src="assets/logos/ekubo.png" alt=""><div><div class="a-pname">Ekubo Protocol<span class="o">.</span></div><div class="a-pmeta"><span class="pill a-mini"><span class="dot live"></span>Mainnet</span><span class="muted2">@EkuboProtocol</span></div></div><div class="a-socials"><span>X</span><span>WEB</span><span>GIT</span></div></div>
         <div class="a-about"><div class="a-kick"><span class="pixel o">01</span> <span class="hairline"></span></div><b>About<span class="o">.</span></b><p>Ekubo is the most capital-efficient AMM on Starknet, with concentrated liquidity and an extensible architecture.</p></div>
         <div class="a-note">Chaque projet a sa propre nébuleuse, générée à partir de son id. Elle sert aussi d'image de partage sur X.</div>
       </div>
@@ -762,7 +829,7 @@ document.querySelectorAll("[data-ba]").forEach(b => b.onclick = () => {
 const days = Math.max(0, Math.ceil((new Date("2027-01-17T00:00:00Z") - Date.now()) / 864e5));
 ["statDays", "xPostDays", "siteDays"].forEach(id => document.getElementById(id).textContent = days);
 const ramp_ = document.getElementById("ramp"); for (let v = 20; v <= 250; v += 10) { const d = document.createElement("div"); d.style.background = rgb(v); ramp_.append(d); }
-document.getElementById("avSwitch").innerHTML = Object.entries(ALL).filter(([k]) => k !== "A").map(([k, L]) => `<button class="btn" data-k="${k}">${k} · ${L.name}</button>`).join("");
+document.getElementById("avSwitch").innerHTML = Object.entries(ALL).filter(([k]) => k !== "A").map(([k, L]) => `<button class="btn" data-k="${k}">${k.startsWith("A·") ? "A · " + L.name : k + " · " + L.name}</button>`).join("");
 document.querySelectorAll("#avSwitch .btn").forEach(b => b.onclick = () => setLogo(b.dataset.k));
 document.querySelectorAll(".opt[data-name]").forEach(o => o.onclick = () => { document.querySelectorAll(".opt[data-name]").forEach(x => x.classList.remove("on")); o.classList.add("on"); document.getElementById("xName").firstChild.textContent = o.dataset.name + " "; });
 const bioOpts = document.querySelectorAll(".opt[data-bio]");
