@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+<style>
+@font-face { font-family: "GeistPixel"; src: url(../assets/GeistPixel-Square.woff2); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #0B0B0E; font-family: "Inter var", Inter, sans-serif; -webkit-font-smoothing: antialiased; }
+#stage { position: relative; overflow: hidden; background: #0B0B0E; color: #fff; }
+#stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.content { position: absolute; inset: 0; }
+.eyebrow { display: flex; align-items: center; gap: 0.6em; color: #F05A28; text-transform: uppercase; letter-spacing: .2em; font-weight: 500; }
+.eyebrow::before { content: ""; width: 2.6em; height: 1px; background: #F05A28; }
+.title { font-weight: 700; letter-spacing: -.04em; line-height: 1; white-space: nowrap; }
+.px { font-family: "GeistPixel"; font-weight: 400; letter-spacing: 0; color: #F05A28; text-shadow: 1px 1px 0 rgba(240,90,40,.3), 0 0 40px rgba(240,90,40,.15); }
+.o { color: #F05A28; }
+.url { position: absolute; color: #5A5A62; letter-spacing: .04em; }
+.meta { position: absolute; color: #5A5A62; letter-spacing: .3em; text-transform: uppercase; font-weight: 500; }
+.kick { display: flex; align-items: center; gap: .8em; color: #96969E; letter-spacing: .3em; text-transform: uppercase; font-weight: 500; }
+.kick::before { content: ""; width: .7em; height: .7em; background: #F05A28; }
+</style></head><body>
+<div id="stage"><canvas id="glow"></canvas><div class="content" id="content"></div></div>
+<script>
+// ---------- Palette & noise ----------
+const STOPS = [[0,[11,11,14]],[50,[36,26,56]],[90,[70,40,120]],[125,[115,55,140]],[155,[175,75,125]],[180,[220,100,95]],[200,[240,140,80]],[222,[250,200,130]],[240,[250,240,215]],[255,[255,255,255]]];
+const LUT = (() => { const out = []; for (let v = 0; v < 256; v++) { for (let k = 0; k < STOPS.length - 1; k++) { const [a, ca] = STOPS[k], [b, cb] = STOPS[k + 1]; if (v >= a && v <= b) { const t = (v - a) / (b - a); out.push(ca.map((c, i) => Math.round(c + (cb[i] - c) * t))); break; } } } return out; })();
+const rgb = v => { const c = LUT[Math.max(0, Math.min(255, v | 0))]; return `rgb(${c[0]},${c[1]},${c[2]})`; };
+function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function valueNoise(r, cw, ch) { const g = []; for (let i = 0; i <= ch; i++) { g.push([]); for (let j = 0; j <= cw; j++) g[i].push(r()); } const s = t => t * t * (3 - 2 * t); return (u, v) => { const x = u * cw, y = v * ch, x0 = Math.min(cw - 1, x | 0), y0 = Math.min(ch - 1, y | 0), fx = s(x - x0), fy = s(y - y0); const a = g[y0][x0] + (g[y0][x0 + 1] - g[y0][x0]) * fx, b = g[y0 + 1][x0] + (g[y0 + 1][x0 + 1] - g[y0 + 1][x0]) * fx; return a + (b - a) * fy; }; }
+function fbm(r, aspect) { const oct = [[5, .5], [12, .45], [30, .35], [70, .5]].map(([c, w]) => [valueNoise(r, c, Math.max(2, Math.round(c / aspect))), w]); return (u, v) => { let acc = .5; for (const [n, w] of oct) acc = acc * (1 - w) + n(u, v) * w; return Math.max(0, Math.min(1, (acc - .5) * 3.2 + .5)); }; }
+
+// Corner glow field, ported from nebula.corner_glow_field (top-right corner).
+function glowField(gw, gh, seed, reach = .52) {
+  const r = rng(seed), tex = fbm(r, gw / gh), f = new Float32Array(gw * gh);
+  const R = gw * reach, cx = gw * 1.02, cy = R * .25;
+  for (let y = 0; y < gh; y++) for (let x = 0; x < gw; x++) {
+    const dx = (x - cx) / R, dy = (y - cy) / (R * .75), d = Math.sqrt(dx * dx + dy * dy);
+    const radial = Math.pow(Math.max(0, 1 - d), 2.1);
+    const t = .55 + .45 * tex(x / gw, y / gh);
+    f[y * gw + x] = Math.min(232, Math.max(0, radial * t * 255 + (r() - .5) * 28));
+  }
+  return f;
+}
+
+const mode = new URLSearchParams(location.search).get("mode") || "og";
+const SIZES = { og: [1200, 630], header: [1500, 500], "header-l1": [1500, 500] };
+const [W, H] = SIZES[mode];
+const stage = document.getElementById("stage"); stage.style.width = W + "px"; stage.style.height = H + "px";
+function paintGlow(seed, cell, reach) {
+  const cv = document.getElementById("glow"), dpr = devicePixelRatio || 1;
+  cv.width = W * dpr; cv.height = H * dpr; const ctx = cv.getContext("2d"); ctx.scale(dpr, dpr);
+  const gw = Math.ceil(W / cell), gh = Math.ceil(H / cell), f = glowField(gw, gh, seed, reach);
+  ctx.fillStyle = "#0B0B0E"; ctx.fillRect(0, 0, W, H);
+  for (let i = 0; i < f.length; i++) if (f[i] > 14) { ctx.fillStyle = rgb(f[i]); ctx.fillRect((i % gw) * cell, Math.floor(i / gw) * cell, cell, cell); }
+}
+const c = document.getElementById("content");
+if (mode === "og") {
+  paintGlow(5, 12, .55);
+  c.innerHTML = `<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:38px">
+      <div class="eyebrow" style="font-size:17px">Starknet Ecosystem</div>
+      <div class="title" style="font-size:96px">Build the <span class="px">unimaginable.</span></div>
+    </div>
+    <div class="url" style="right:60px;bottom:44px;font-size:17px">starknet-ecosystem.com</div>`;
+} else {
+  paintGlow(9, 10, .5);
+  const l1 = mode === "header-l1";
+  c.innerHTML = `<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding-left:120px">
+      ${l1 ? '<div class="kick" style="font-size:15px">On the road to Starknet L1</div>' : '<div class="eyebrow" style="font-size:15px">Starknet Ecosystem</div>'}
+      <div class="title" style="font-size:92px">Explore<span class="o">.</span>&nbsp; Build<span class="o">.</span>&nbsp; <span class="px">Ship.</span></div>
+    </div>
+    <div class="meta" style="right:56px;bottom:40px;font-size:13px">300+ projects · starknet-ecosystem.com</div>`;
+}
+document.fonts.ready.then(() => { document.body.dataset.ready = "1"; });
+</script></body></html>
