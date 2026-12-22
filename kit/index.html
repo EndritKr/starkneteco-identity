@@ -35,6 +35,15 @@ h2 .n { font-family: "GeistPixel"; color: #F05A28; font-weight: 400; font-size: 
 .copy { flex: none; }
 .note { border-left: 2px solid #F05A28; background: #141418; padding: 14px 18px; color: #96969E; font-size: 14px; line-height: 1.6; margin-top: 14px; }
 .note b { color: #fff; }
+.logos { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+.logo { border: 1px solid #26262C; background: #141418; padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+.logo.reco { border-color: #F05A28; }
+.logo .round { width: 160px; height: 160px; border-radius: 50%; overflow: hidden; align-self: center; }
+.logo .round img, .logo .minis img { width: 100%; height: 100%; display: block; }
+.logo .minis { display: flex; gap: 12px; align-items: center; justify-content: center; }
+.logo .minis span { border-radius: 50%; overflow: hidden; display: block; }
+.logo h3 { font-size: 16px; letter-spacing: -.01em; }
+.logo p { font-size: 13px; color: #96969E; line-height: 1.55; flex: 1; }
 footer { margin-top: 64px; padding-top: 18px; border-top: 1px solid #26262C; display: flex; justify-content: space-between; color: #5A5A62; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; flex-wrap: wrap; gap: 8px; }
 @media (max-width: 640px) { .field { flex-direction: column; } }
 </style>
@@ -43,9 +52,50 @@ footer { margin-top: 64px; padding-top: 18px; border-top: 1px solid #26262C; dis
 <div class="wrap">
   <div class="eyebrow">Starknet Ecosystem</div>
   <h1>Kit X <span class="px">& partage.</span></h1>
-  <p class="lead">Tout pour passer le compte @StarknetEco et les partages du site dans la DA quantum : la bannière X à télécharger, l'image de partage du site, et les textes du profil à copier-coller. Le logo ne change pas.</p>
+  <p class="lead">Tout pour passer le compte @StarknetEco et les partages du site dans la DA quantum : les propositions de logo, la bannière X à télécharger, les textes du profil à copier-coller et l'image de partage du site.</p>
 
-  <h2><span class="n">01</span>Bannière X (header)</h2>
+  <h2><span class="n">01</span>Logo (avatar X)</h2>
+  <p class="sub">Même logo, recoloré en violet et pixelisé, à partir du fichier d'origine (1280 px). X affiche l'avatar en rond : l'aperçu est en taille réelle à 48, 32 et 20 px. Format à envoyer : PNG carré 400×400 minimum.</p>
+  <div class="logos">
+    <div class="logo">
+      <div class="round"><img src="logo/logo-current-400.png" alt="Actuel"></div>
+      <div class="minis"><span style="width:48px;height:48px"><img src="logo/logo-current-400.png" alt=""></span><span style="width:32px;height:32px"><img src="logo/logo-current-400.png" alt=""></span><span style="width:20px;height:20px"><img src="logo/logo-current-400.png" alt=""></span></div>
+      <h3>Actuel</h3><p>Pour comparer.</p>
+      
+    </div>
+    <div class="logo">
+      <div class="round"><img src="logo/logo-violet-400.png" alt="Violet"></div>
+      <div class="minis"><span style="width:48px;height:48px"><img src="logo/logo-violet-400.png" alt=""></span><span style="width:32px;height:32px"><img src="logo/logo-violet-400.png" alt=""></span><span style="width:20px;height:20px"><img src="logo/logo-violet-400.png" alt=""></span></div>
+      <h3>Violet</h3><p>Le même logo, l'orange remplacé par le violet. Net à toutes les tailles.</p>
+      <div class="row" style="margin-top:0"><a class="btn" href="logo/logo-violet.png" download="starkneteco-logo-violet.png">↓ 1024×1024</a><a class="btn ghost" href="logo/logo-violet-400.png" download="starkneteco-logo-violet-400.png">↓ 400×400</a></div>
+    </div>
+    <div class="logo reco">
+      <div class="round"><img src="logo/logo-violet-pixel-ring-400.png" alt="Violet + anneau pixel"></div>
+      <div class="minis"><span style="width:48px;height:48px"><img src="logo/logo-violet-pixel-ring-400.png" alt=""></span><span style="width:32px;height:32px"><img src="logo/logo-violet-pixel-ring-400.png" alt=""></span><span style="width:20px;height:20px"><img src="logo/logo-violet-pixel-ring-400.png" alt=""></span></div>
+      <h3>Violet + anneau pixel</h3><p>Symbole violet net, anneau en pixels nébuleuse (violet → orange → crème). Le côté quantum sans perdre la lisibilité. Ma reco.</p>
+      <div class="row" style="margin-top:0"><a class="btn" href="logo/logo-violet-pixel-ring.png" download="starkneteco-logo-violet-pixel-ring.png">↓ 1024×1024</a><a class="btn ghost" href="logo/logo-violet-pixel-ring-400.png" download="starkneteco-logo-violet-pixel-ring-400.png">↓ 400×400</a></div>
+    </div>
+    <div class="logo">
+      <div class="round"><img src="logo/logo-pixel-violet-400.png" alt="Pixel violet"></div>
+      <div class="minis"><span style="width:48px;height:48px"><img src="logo/logo-pixel-violet-400.png" alt=""></span><span style="width:32px;height:32px"><img src="logo/logo-pixel-violet-400.png" alt=""></span><span style="width:20px;height:20px"><img src="logo/logo-pixel-violet-400.png" alt=""></span></div>
+      <h3>Pixel violet</h3><p>Tout le logo pixelisé en violet. Le plus « quantum », un peu moins net en petit.</p>
+      <div class="row" style="margin-top:0"><a class="btn" href="logo/logo-pixel-violet.png" download="starkneteco-logo-pixel-violet.png">↓ 1024×1024</a><a class="btn ghost" href="logo/logo-pixel-violet-400.png" download="starkneteco-logo-pixel-violet-400.png">↓ 400×400</a></div>
+    </div>
+    <div class="logo">
+      <div class="round"><img src="logo/logo-pixel-violet-orange-400.png" alt="Pixel violet, accents orange"></div>
+      <div class="minis"><span style="width:48px;height:48px"><img src="logo/logo-pixel-violet-orange-400.png" alt=""></span><span style="width:32px;height:32px"><img src="logo/logo-pixel-violet-orange-400.png" alt=""></span><span style="width:20px;height:20px"><img src="logo/logo-pixel-violet-orange-400.png" alt=""></span></div>
+      <h3>Pixel violet, accents orange</h3><p>Pixelisé en violet, l'étoile et le point gardent l'orange du site.</p>
+      <div class="row" style="margin-top:0"><a class="btn" href="logo/logo-pixel-violet-orange.png" download="starkneteco-logo-pixel-violet-orange.png">↓ 1024×1024</a><a class="btn ghost" href="logo/logo-pixel-violet-orange-400.png" download="starkneteco-logo-pixel-violet-orange-400.png">↓ 400×400</a></div>
+    </div>
+    <div class="logo">
+      <div class="round"><img src="logo/logo-pixel-nebula-400.png" alt="Pixel nébuleuse"></div>
+      <div class="minis"><span style="width:48px;height:48px"><img src="logo/logo-pixel-nebula-400.png" alt=""></span><span style="width:32px;height:32px"><img src="logo/logo-pixel-nebula-400.png" alt=""></span><span style="width:20px;height:20px"><img src="logo/logo-pixel-nebula-400.png" alt=""></span></div>
+      <h3>Pixel nébuleuse</h3><p>Pixelisé avec les couleurs de la lueur du site. Le plus original, à tester en petit.</p>
+      <div class="row" style="margin-top:0"><a class="btn" href="logo/logo-pixel-nebula.png" download="starkneteco-logo-pixel-nebula.png">↓ 1024×1024</a><a class="btn ghost" href="logo/logo-pixel-nebula-400.png" download="starkneteco-logo-pixel-nebula-400.png">↓ 400×400</a></div>
+    </div>
+  </div>
+
+  <h2><span class="n">02</span>Bannière X (header)</h2>
   <p class="sub">Format X : 1500 × 500. La version @2x (3000 × 1000) est plus nette sur les écrans Retina, X l'accepte aussi. Sur mobile, l'avatar cache le coin bas-gauche : rien d'important n'y est placé.</p>
   <div class="card">
     <span class="tag">Phase L1 (recommandée jusqu'au mainnet)</span>
@@ -64,7 +114,7 @@ footer { margin-top: 64px; padding-top: 18px; border-top: 1px solid #26262C; dis
     </div>
   </div>
 
-  <h2><span class="n">02</span>Profil X</h2>
+  <h2><span class="n">03</span>Profil X</h2>
   <p class="sub">Sur X : Profil → Modifier le profil. Clique sur « Copier » et colle dans le champ correspondant.</p>
   <div class="field reco"><div><b>Nom · phase L1 (recommandé)</b><div class="v">Starknet Ecosystem 🏔️</div></div><button class="btn ghost copy">Copier</button></div>
   <div class="field"><div><b>Nom · actuel</b><div class="v">Starknet Ecosystem 🥷</div></div><button class="btn ghost copy">Copier</button></div>
@@ -78,9 +128,9 @@ recap every sunday ☕️</div><div class="count"></div></div><button class="btn
 Explore, build, ship.</div><div class="count"></div></div><button class="btn ghost copy">Copier</button></div>
   <div class="field"><div><b>Localisation</b><div class="v">higher ground 🏔️</div></div><button class="btn ghost copy">Copier</button></div>
   <div class="field"><div><b>Site web</b><div class="v">starknet-ecosystem.com</div></div><button class="btn ghost copy">Copier</button></div>
-  <div class="note"><b>Avatar :</b> on garde l'actuel, le logo ne change pas pour le moment.<br><b>Épinglé :</b> le recap le dimanche ; en semaine jusqu'au testnet, un post « X days to Starknet L1 testnet ».</div>
+  <div class="note"><b>Avatar :</b> voir la section 01, à choisir avec la team.<br><b>Épinglé :</b> le recap le dimanche ; en semaine jusqu'au testnet, un post « X days to Starknet L1 testnet ».</div>
 
-  <h2><span class="n">03</span>Image de partage du site (OG)</h2>
+  <h2><span class="n">04</span>Image de partage du site (OG)</h2>
   <p class="sub">C'est l'aperçu qui s'affiche quand le lien starknet-ecosystem.com est partagé sur X, Telegram ou Discord. Même composition que l'actuelle, avec la DA quantum. Elle sera mise en ligne avec la mise à jour du site.</p>
   <div class="card">
     <img src="og-image.png" alt="Image OG">
