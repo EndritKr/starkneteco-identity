@@ -9,14 +9,18 @@ body { background: #0B0B0E; font-family: "Inter var", Inter, sans-serif; -webkit
 #stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .content { position: absolute; inset: 0; }
 .eyebrow { display: flex; align-items: center; gap: 0.6em; color: #F05A28; text-transform: uppercase; letter-spacing: .2em; font-weight: 500; }
-.eyebrow::before { content: ""; width: 2.6em; height: 1px; background: #F05A28; }
+.eyebrow::before, .eyebrow::after { content: ""; width: 2.6em; height: 1px; background: #F05A28; }
+/* letter-spacing adds a blank after the last letter: pull it back so the text is optically centered */
+.eyebrow span, .kick span { margin-right: -.2em; }
+.kick span { margin-right: -.3em; }
 .title { font-weight: 700; letter-spacing: -.04em; line-height: 1; white-space: nowrap; }
 .px { font-family: "GeistPixel"; font-weight: 400; letter-spacing: 0; color: #F05A28; text-shadow: 1px 1px 0 rgba(240,90,40,.3), 0 0 40px rgba(240,90,40,.15); }
 .o { color: #F05A28; }
 .url { position: absolute; color: #5A5A62; letter-spacing: .04em; }
 .meta { position: absolute; color: #5A5A62; letter-spacing: .3em; text-transform: uppercase; font-weight: 500; }
 .kick { display: flex; align-items: center; gap: .8em; color: #96969E; letter-spacing: .3em; text-transform: uppercase; font-weight: 500; }
-.kick::before { content: ""; width: .7em; height: .7em; background: #F05A28; }
+.kick::before, .kick::after { content: ""; width: .7em; height: .7em; background: #F05A28; }
+.kick::after { visibility: hidden; } /* invisible twin of the square, to keep the line centered */
 </style></head><body>
 <div id="stage"><canvas id="glow"></canvas><div class="content" id="content"></div></div>
 <script>
@@ -56,15 +60,15 @@ const c = document.getElementById("content");
 if (mode === "og") {
   paintGlow(5, 12, .55);
   c.innerHTML = `<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:38px">
-      <div class="eyebrow" style="font-size:17px">Starknet Ecosystem</div>
+      <div class="eyebrow" style="font-size:17px"><span>Starknet Ecosystem</span></div>
       <div class="title" style="font-size:96px">Build the <span class="px">unimaginable.</span></div>
     </div>
     <div class="url" style="right:60px;bottom:44px;font-size:17px">starknet-ecosystem.com</div>`;
 } else {
   paintGlow(9, 10, .5);
   const l1 = mode === "header-l1";
-  c.innerHTML = `<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding-left:120px">
-      ${l1 ? '<div class="kick" style="font-size:15px">On the road to Starknet L1</div>' : '<div class="eyebrow" style="font-size:15px">Starknet Ecosystem</div>'}
+  c.innerHTML = `<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px">
+      ${l1 ? '<div class="kick" style="font-size:15px"><span>On the road to Starknet L1</span></div>' : '<div class="eyebrow" style="font-size:15px"><span>Starknet Ecosystem</span></div>'}
       <div class="title" style="font-size:92px">Explore<span class="o">.</span>&nbsp; Build<span class="o">.</span>&nbsp; <span class="px">Ship.</span></div>
     </div>
     <div class="meta" style="right:56px;bottom:40px;font-size:13px">300+ projects · starknet-ecosystem.com</div>`;
