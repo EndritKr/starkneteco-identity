@@ -45,7 +45,10 @@ function glowField(gw, gh, seed, reach = .52) {
   return f;
 }
 
-const mode = new URLSearchParams(location.search).get("mode") || "og";
+const params = new URLSearchParams(location.search);
+const mode = params.get("mode") || "og";
+// Optical centering: the nebula weighs on the right, so the text block sits slightly left of the geometric center
+const shift = Number(params.get("shift") ?? -50);
 const SIZES = { og: [1200, 630], header: [1500, 500], "header-l1": [1500, 500] };
 const [W, H] = SIZES[mode];
 const stage = document.getElementById("stage"); stage.style.width = W + "px"; stage.style.height = H + "px";
@@ -67,7 +70,7 @@ if (mode === "og") {
 } else {
   paintGlow(9, 10, .5);
   const l1 = mode === "header-l1";
-  c.innerHTML = `<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px">
+  c.innerHTML = `<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;transform:translate(${shift}px, -18px)">
       ${l1 ? '<div class="kick" style="font-size:15px"><span>On the road to Starknet L1</span></div>' : '<div class="eyebrow" style="font-size:15px"><span>Starknet Ecosystem</span></div>'}
       <div class="title" style="font-size:92px">Explore<span class="o">.</span>&nbsp; Build<span class="o">.</span>&nbsp; <span class="px">Ship.</span></div>
     </div>
